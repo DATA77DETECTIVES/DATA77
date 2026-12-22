@@ -1018,6 +1018,7 @@
     }
     .modal-close:hover { border-color: var(--accent); color: var(--accent); }
     .modal-photo {
+      position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
       border-radius: var(--r-sm);
@@ -1026,7 +1027,25 @@
       margin: 16px 0 20px;
       border: 1px solid var(--line-dark);
     }
-    .modal-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .modal-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .modal-photo.is-fallback img { display: none; }
+    .modal-photo-fallback {
+      display: none;
+      position: absolute;
+      inset: 0;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(197, 164, 119, 0.14), transparent 65%),
+        linear-gradient(160deg, #1b1f23 0%, #111316 100%);
+      border: 1px dashed rgba(197, 164, 119, 0.35);
+      gap: 8px;
+    }
+    .modal-photo.is-fallback .modal-photo-fallback { display: flex; }
+
     .modal-box h3 { font-size: 34px; margin: 10px 0 12px; line-height: 1.1; }
     .modal-box p { font-size: 14px; color: #c4c6c3; line-height: 1.7; }
     .modal-list {
@@ -1090,33 +1109,40 @@
 </head>
 <body>
 
+  <!-- Símbolo SVG reutilizable para el emblema DATA77 -->
+  <svg width="0" height="0" style="position:absolute;overflow:hidden;" aria-hidden="true">
+    <defs>
+      <symbol id="data77-emblem" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="46" stroke="#c5a477" stroke-width="2.2" fill="none"/>
+        <circle cx="50" cy="50" r="40" stroke="#c5a477" stroke-width="1.2" fill="none"/>
+        <line x1="50" y1="10" x2="50" y2="17" stroke="#c5a477" stroke-width="1.8"/>
+        <line x1="50" y1="83" x2="50" y2="90" stroke="#c5a477" stroke-width="1.8"/>
+        <line x1="10" y1="50" x2="17" y2="50" stroke="#c5a477" stroke-width="1.8"/>
+        <line x1="83" y1="50" x2="90" y2="50" stroke="#c5a477" stroke-width="1.8"/>
+        <path d="M31 48c0-11 8.5-19 19-19s19 8 19 19c0 8-2.5 14-6 18" stroke="#c5a477" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+        <path d="M36 52c0-8.5 6.3-15 14-15s14 6.5 14 15c0 6-2 11.5-5.5 15.5" stroke="#c5a477" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+        <path d="M41 51c0-5.5 4-9.5 9-9.5s9 4 9 9.5c0 4.5-1.5 8.5-4.5 12" stroke="#c5a477" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+        <path d="M26 51c0 6 1.8 11.8 5 16.5" stroke="#c5a477" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+        <path d="M46 53c0 3 1 6 3 8.5" stroke="#c5a477" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+        <path d="M36 69c3.5 3 8.5 4.8 14 4.8 2 0 4-.2 5.8-.7" stroke="#c5a477" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+        <circle cx="50" cy="50" r="11" stroke="#c5a477" stroke-width="1.3" fill="none"/>
+        <line x1="50" y1="35" x2="50" y2="44" stroke="#c5a477" stroke-width="1.5"/>
+        <line x1="50" y1="56" x2="50" y2="65" stroke="#c5a477" stroke-width="1.5"/>
+        <line x1="35" y1="50" x2="44" y2="50" stroke="#c5a477" stroke-width="1.5"/>
+        <line x1="56" y1="50" x2="65" y2="50" stroke="#c5a477" stroke-width="1.5"/>
+        <line x1="47" y1="50" x2="53" y2="50" stroke="#c5a477" stroke-width="1.5"/>
+        <line x1="50" y1="47" x2="50" y2="53" stroke="#c5a477" stroke-width="1.5"/>
+      </symbol>
+    </defs>
+  </svg>
+
   <!-- =====================================================================
        1. HEADER FIJO
        ===================================================================== -->
   <header class="site-header" id="siteHeader">
     <div class="wrap nav-bar">
       <a href="#inicio" class="brand" aria-label="DATA77 Investigación Privada">
-        <svg class="brand-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <circle cx="50" cy="50" r="46" stroke="#c5a477" stroke-width="2.2"/>
-          <circle cx="50" cy="50" r="40" stroke="#c5a477" stroke-width="1.2"/>
-          <line x1="50" y1="10" x2="50" y2="17" stroke="#c5a477" stroke-width="1.8"/>
-          <line x1="50" y1="83" x2="50" y2="90" stroke="#c5a477" stroke-width="1.8"/>
-          <line x1="10" y1="50" x2="17" y2="50" stroke="#c5a477" stroke-width="1.8"/>
-          <line x1="83" y1="50" x2="90" y2="50" stroke="#c5a477" stroke-width="1.8"/>
-          <path d="M31 48c0-11 8.5-19 19-19s19 8 19 19c0 8-2.5 14-6 18" stroke="#c5a477" stroke-width="1.5" stroke-linecap="round"/>
-          <path d="M36 52c0-8.5 6.3-15 14-15s14 6.5 14 15c0 6-2 11.5-5.5 15.5" stroke="#c5a477" stroke-width="1.5" stroke-linecap="round"/>
-          <path d="M41 51c0-5.5 4-9.5 9-9.5s9 4 9 9.5c0 4.5-1.5 8.5-4.5 12" stroke="#c5a477" stroke-width="1.5" stroke-linecap="round"/>
-          <path d="M26 51c0 6 1.8 11.8 5 16.5" stroke="#c5a477" stroke-width="1.4" stroke-linecap="round"/>
-          <path d="M46 53c0 3 1 6 3 8.5" stroke="#c5a477" stroke-width="1.5" stroke-linecap="round"/>
-          <path d="M36 69c3.5 3 8.5 4.8 14 4.8 2 0 4-.2 5.8-.7" stroke="#c5a477" stroke-width="1.4" stroke-linecap="round"/>
-          <circle cx="50" cy="50" r="11" stroke="#c5a477" stroke-width="1.3"/>
-          <line x1="50" y1="35" x2="50" y2="44" stroke="#c5a477" stroke-width="1.5"/>
-          <line x1="50" y1="56" x2="50" y2="65" stroke="#c5a477" stroke-width="1.5"/>
-          <line x1="35" y1="50" x2="44" y2="50" stroke="#c5a477" stroke-width="1.5"/>
-          <line x1="56" y1="50" x2="65" y2="50" stroke="#c5a477" stroke-width="1.5"/>
-          <line x1="47" y1="50" x2="53" y2="50" stroke="#c5a477" stroke-width="1.5"/>
-          <line x1="50" y1="47" x2="50" y2="53" stroke="#c5a477" stroke-width="1.5"/>
-        </svg>
+        <svg class="brand-svg" aria-hidden="true"><use href="#data77-emblem"/></svg>
         <span class="brand-text">
           <span class="brand-name">DATA77</span>
           <span class="brand-sub">Investigación Privada</span>
@@ -1167,9 +1193,9 @@
          ===================================================================== -->
     <section class="hero" id="inicio">
       <div class="hero-bg-slot photo-slot" data-slot="hero">
-        <img id="img-hero" src="img/hero.jpg" alt="Detective privado español vigilando desde un coche al atardecer con cámara réflex y teleobjetivo">
+        <img id="img-hero" src="img/hero.jpeg" alt="Detective privado español vigilando desde un coche al atardecer con cámara réflex y teleobjetivo">
         <div class="slot-fallback-ui">
-          <span class="slot-fallback-file">img/hero.jpg</span>
+          <span class="slot-fallback-file">img/hero.jpeg</span>
           <span class="slot-fallback-title">Detective en vigilancia (16:9)</span>
           <div class="slot-fallback-actions">
             <button type="button" class="slot-mini-btn" data-gen-slot="hero">Reintentar IA</button>
@@ -1182,27 +1208,7 @@
       <div class="wrap">
         <div class="hero-content">
           <div class="hero-emblem">
-            <svg style="width:100%;height:100%;" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <circle cx="50" cy="50" r="46" stroke="#c5a477" stroke-width="2.2"/>
-              <circle cx="50" cy="50" r="40" stroke="#c5a477" stroke-width="1.2"/>
-              <line x1="50" y1="10" x2="50" y2="17" stroke="#c5a477" stroke-width="1.8"/>
-              <line x1="50" y1="83" x2="50" y2="90" stroke="#c5a477" stroke-width="1.8"/>
-              <line x1="10" y1="50" x2="17" y2="50" stroke="#c5a477" stroke-width="1.8"/>
-              <line x1="83" y1="50" x2="90" y2="50" stroke="#c5a477" stroke-width="1.8"/>
-              <path d="M31 48c0-11 8.5-19 19-19s19 8 19 19c0 8-2.5 14-6 18" stroke="#c5a477" stroke-width="1.5" stroke-linecap="round"/>
-              <path d="M36 52c0-8.5 6.3-15 14-15s14 6.5 14 15c0 6-2 11.5-5.5 15.5" stroke="#c5a477" stroke-width="1.5" stroke-linecap="round"/>
-              <path d="M41 51c0-5.5 4-9.5 9-9.5s9 4 9 9.5c0 4.5-1.5 8.5-4.5 12" stroke="#c5a477" stroke-width="1.5" stroke-linecap="round"/>
-              <path d="M26 51c0 6 1.8 11.8 5 16.5" stroke="#c5a477" stroke-width="1.4" stroke-linecap="round"/>
-              <path d="M46 53c0 3 1 6 3 8.5" stroke="#c5a477" stroke-width="1.5" stroke-linecap="round"/>
-              <path d="M36 69c3.5 3 8.5 4.8 14 4.8 2 0 4-.2 5.8-.7" stroke="#c5a477" stroke-width="1.4" stroke-linecap="round"/>
-              <circle cx="50" cy="50" r="11" stroke="#c5a477" stroke-width="1.3"/>
-              <line x1="50" y1="35" x2="50" y2="44" stroke="#c5a477" stroke-width="1.5"/>
-              <line x1="50" y1="56" x2="50" y2="65" stroke="#c5a477" stroke-width="1.5"/>
-              <line x1="35" y1="50" x2="44" y2="50" stroke="#c5a477" stroke-width="1.5"/>
-              <line x1="56" y1="50" x2="65" y2="50" stroke="#c5a477" stroke-width="1.5"/>
-              <line x1="47" y1="50" x2="53" y2="50" stroke="#c5a477" stroke-width="1.5"/>
-              <line x1="50" y1="47" x2="50" y2="53" stroke="#c5a477" stroke-width="1.5"/>
-            </svg>
+            <svg style="width:100%;height:100%;" aria-hidden="true"><use href="#data77-emblem"/></svg>
           </div>
           <div class="eyebrow">DATA77 · Investigación privada · España</div>
           <div class="hero-license">
@@ -1243,21 +1249,21 @@
         </div>
 
         <div class="filter-bar reveal" role="tablist" aria-label="Filtrar áreas de investigación">
-          <button type="button" class="filter-btn active" data-filter="all">Todas</button>
-          <button type="button" class="filter-btn" data-filter="empresas">Empresas</button>
-          <button type="button" class="filter-btn" data-filter="particulares">Particulares</button>
-          <button type="button" class="filter-btn" data-filter="digital">Digital</button>
-          <button type="button" class="filter-btn" data-filter="juridico">Jurídico</button>
+          <button type="button" class="filter-btn active" role="tab" aria-selected="true" data-filter="all">Todas</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="empresas">Empresas</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="particulares">Particulares</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="digital">Digital</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="juridico">Jurídico</button>
         </div>
 
         <div class="services-grid">
           <!-- 01 EMPRESAS -->
           <article class="service-card reveal" data-cat="empresas">
             <div class="service-media photo-slot" data-slot="empresas">
-              <img id="img-empresas" src="img/empresas.jpg" alt="Investigación empresarial en DATA77">
+              <img id="img-empresas" src="img/empresas.jpeg" alt="Investigación empresarial en DATA77">
               <span class="service-badge">01 / Empresas</span>
               <div class="slot-fallback-ui">
-                <span class="slot-fallback-file">img/empresas.jpg</span>
+                <span class="slot-fallback-file">img/empresas.jpeg</span>
                 <span class="slot-fallback-title">Investigación empresarial</span>
                 <div class="slot-fallback-actions">
                   <button type="button" class="slot-mini-btn" data-gen-slot="empresas">Reintentar IA</button>
@@ -1300,10 +1306,10 @@
           <!-- 03 DIGITAL -->
           <article class="service-card reveal reveal-d2" data-cat="digital">
             <div class="service-media photo-slot" data-slot="digital">
-              <img id="img-digital" src="img/digital.jpg" alt="Investigación digital y OSINT">
+              <img id="img-digital" src="img/digital.jpeg" alt="Investigación digital y OSINT">
               <span class="service-badge">03 / Digital</span>
               <div class="slot-fallback-ui">
-                <span class="slot-fallback-file">img/digital.jpg</span>
+                <span class="slot-fallback-file">img/digital.jpeg</span>
                 <span class="slot-fallback-title">Digital y OSINT</span>
                 <div class="slot-fallback-actions">
                   <button type="button" class="slot-mini-btn" data-gen-slot="digital">Reintentar IA</button>
@@ -1323,10 +1329,10 @@
           <!-- 04 JURÍDICO -->
           <article class="service-card reveal" data-cat="juridico">
             <div class="service-media photo-slot" data-slot="juridico">
-              <img id="img-juridico" src="img/juridico.jpg" alt="Apoyo a profesionales jurídicos">
+              <img id="img-juridico" src="img/juridico.jpeg" alt="Apoyo a profesionales jurídicos">
               <span class="service-badge">04 / Jurídico</span>
               <div class="slot-fallback-ui">
-                <span class="slot-fallback-file">img/juridico.jpg</span>
+                <span class="slot-fallback-file">img/juridico.jpeg</span>
                 <span class="slot-fallback-title">Apoyo jurídico</span>
                 <div class="slot-fallback-actions">
                   <button type="button" class="slot-mini-btn" data-gen-slot="juridico">Reintentar IA</button>
@@ -1346,10 +1352,10 @@
           <!-- 05 LOCALIZACIÓN -->
           <article class="service-card reveal reveal-d1" data-cat="particulares digital">
             <div class="service-media photo-slot" data-slot="localizacion">
-              <img id="img-localizacion" src="img/localizacion.jpg" alt="Localización e información">
+              <img id="img-localizacion" src="img/localizacion.jpeg" alt="Localización e información">
               <span class="service-badge">05 / Localización</span>
               <div class="slot-fallback-ui">
-                <span class="slot-fallback-file">img/localizacion.jpg</span>
+                <span class="slot-fallback-file">img/localizacion.jpeg</span>
                 <span class="slot-fallback-title">Localización e información</span>
                 <div class="slot-fallback-actions">
                   <button type="button" class="slot-mini-btn" data-gen-slot="localizacion">Reintentar IA</button>
@@ -1369,10 +1375,10 @@
           <!-- 06 A MEDIDA -->
           <article class="service-card reveal reveal-d2" data-cat="empresas juridico">
             <div class="service-media photo-slot" data-slot="medida">
-              <img id="img-medida" src="img/medida.jpg" alt="Investigaciones específicas a medida">
+              <img id="img-medida" src="img/medida.jpeg" alt="Investigaciones específicas a medida">
               <span class="service-badge">06 / A medida</span>
               <div class="slot-fallback-ui">
-                <span class="slot-fallback-file">img/medida.jpg</span>
+                <span class="slot-fallback-file">img/medida.jpeg</span>
                 <span class="slot-fallback-title">Investigaciones específicas</span>
                 <div class="slot-fallback-actions">
                   <button type="button" class="slot-mini-btn" data-gen-slot="medida">Reintentar IA</button>
@@ -1399,9 +1405,9 @@
       <div class="wrap field-grid">
         <div class="field-media-wrap reveal">
           <div class="field-media photo-slot" data-slot="detectives-campo">
-            <img id="img-detectives-campo" src="img/detectives-campo.jpg" alt="Dos detectives privados españoles investigando juntos al anochecer junto a un vehículo bajo soportales históricos de piedra">
+            <img id="img-detectives-campo" src="img/detectives-campo.jpeg" alt="Dos detectives privados españoles investigando juntos al anochecer junto a un vehículo bajo soportales históricos de piedra">
             <div class="slot-fallback-ui">
-              <span class="slot-fallback-file">img/detectives-campo.jpg</span>
+              <span class="slot-fallback-file">img/detectives-campo.jpeg</span>
               <span class="slot-fallback-title">Detectives en trabajo de campo (16:9)</span>
               <div class="slot-fallback-actions">
                 <button type="button" class="slot-mini-btn" data-gen-slot="detectives-campo">Reintentar IA</button>
@@ -1527,9 +1533,9 @@
     <section class="section section-ivory" id="despacho">
       <div class="wrap office-grid">
         <div class="office-media photo-slot reveal" data-slot="despacho">
-          <img id="img-despacho" src="img/despacho.jpg" alt="Detective privado examinando fotografías en blanco y negro y expedientes bajo una lámpara de latón en un escritorio de nogal">
+          <img id="img-despacho" src="img/despacho.jpeg" alt="Detective privado examinando fotografías en blanco y negro y expedientes bajo una lámpara de latón en un escritorio de nogal">
           <div class="slot-fallback-ui">
-            <span class="slot-fallback-file">img/despacho.jpg</span>
+            <span class="slot-fallback-file">img/despacho.jpeg</span>
             <span class="slot-fallback-title">Detective en el despacho (4:3)</span>
             <div class="slot-fallback-actions">
               <button type="button" class="slot-mini-btn" data-gen-slot="despacho">Reintentar IA</button>
@@ -1705,27 +1711,7 @@
     <div class="wrap">
       <div class="foot-top">
         <div class="brand">
-          <svg class="foot-brand-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <circle cx="50" cy="50" r="46" stroke="#c5a477" stroke-width="2.2"/>
-            <circle cx="50" cy="50" r="40" stroke="#c5a477" stroke-width="1.2"/>
-            <line x1="50" y1="10" x2="50" y2="17" stroke="#c5a477" stroke-width="1.8"/>
-            <line x1="50" y1="83" x2="50" y2="90" stroke="#c5a477" stroke-width="1.8"/>
-            <line x1="10" y1="50" x2="17" y2="50" stroke="#c5a477" stroke-width="1.8"/>
-            <line x1="83" y1="50" x2="90" y2="50" stroke="#c5a477" stroke-width="1.8"/>
-            <path d="M31 48c0-11 8.5-19 19-19s19 8 19 19c0 8-2.5 14-6 18" stroke="#c5a477" stroke-width="1.5" stroke-linecap="round"/>
-            <path d="M36 52c0-8.5 6.3-15 14-15s14 6.5 14 15c0 6-2 11.5-5.5 15.5" stroke="#c5a477" stroke-width="1.5" stroke-linecap="round"/>
-            <path d="M41 51c0-5.5 4-9.5 9-9.5s9 4 9 9.5c0 4.5-1.5 8.5-4.5 12" stroke="#c5a477" stroke-width="1.5" stroke-linecap="round"/>
-            <path d="M26 51c0 6 1.8 11.8 5 16.5" stroke="#c5a477" stroke-width="1.4" stroke-linecap="round"/>
-            <path d="M46 53c0 3 1 6 3 8.5" stroke="#c5a477" stroke-width="1.5" stroke-linecap="round"/>
-            <path d="M36 69c3.5 3 8.5 4.8 14 4.8 2 0 4-.2 5.8-.7" stroke="#c5a477" stroke-width="1.4" stroke-linecap="round"/>
-            <circle cx="50" cy="50" r="11" stroke="#c5a477" stroke-width="1.3"/>
-            <line x1="50" y1="35" x2="50" y2="44" stroke="#c5a477" stroke-width="1.5"/>
-            <line x1="50" y1="56" x2="50" y2="65" stroke="#c5a477" stroke-width="1.5"/>
-            <line x1="35" y1="50" x2="44" y2="50" stroke="#c5a477" stroke-width="1.5"/>
-            <line x1="56" y1="50" x2="65" y2="50" stroke="#c5a477" stroke-width="1.5"/>
-            <line x1="47" y1="50" x2="53" y2="50" stroke="#c5a477" stroke-width="1.5"/>
-            <line x1="50" y1="47" x2="50" y2="53" stroke="#c5a477" stroke-width="1.5"/>
-          </svg>
+          <svg class="foot-brand-svg" aria-hidden="true"><use href="#data77-emblem"/></svg>
           <span class="brand-text">
             <span class="brand-name" style="font-size:13px;">DATA77</span>
             <span class="brand-sub" style="font-size:7.5px;">Investigación Privada</span>
@@ -1751,7 +1737,14 @@
       <button type="button" class="modal-close" data-close-modal aria-label="Cerrar">&times;</button>
       <span class="eyebrow" id="serviceModalEyebrow">Ámbito</span>
       <h3 id="serviceModalTitle"></h3>
-      <div class="modal-photo"><img id="serviceModalImg" src="" alt=""></div>
+      <div class="modal-photo" id="serviceModalPhoto">
+        <img id="serviceModalImg" src="" alt="">
+        <div class="modal-photo-fallback" id="serviceModalFallback">
+          <span class="slot-fallback-file" id="serviceModalFallbackFile">img/</span>
+          <span class="slot-fallback-title" id="serviceModalFallbackTitle">Imagen no disponible</span>
+          <button type="button" class="slot-mini-btn" id="serviceModalRetryBtn">Reintentar IA</button>
+        </div>
+      </div>
       <p id="serviceModalDesc"></p>
       <div class="modal-list">
         <h4>Alcance habitual</h4>
@@ -1779,20 +1772,20 @@
        ===================================================================== -->
   <script>
     (function () {
-      const apiKey = ""; // Inyectada en tiempo de ejecución por Canvas
+      const apiKey = ""; // Inyectada en tiempo de ejecución por el entorno
       const IMAGE_API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite-image:generateContent?key=${apiKey}`;
 
       const SLOTS = [
         {
           id: "hero",
-          file: "hero.jpg",
+          file: "hero.jpeg",
           label: "Hero Principal",
           ratio: "16:9",
           prompt: "Editorial noir cinematic photography of a Spanish private detective inside a dark car at dusk, looking out through a rainy side window holding a DSLR camera with a telephoto lens, moody warm amber streetlights reflecting on wet glass, shallow depth of field, ultra realistic, no text, no watermark"
         },
         {
           id: "empresas",
-          file: "empresas.jpg",
+          file: "empresas.jpeg",
           label: "01 · Empresarial",
           ratio: "4:3",
           prompt: "Editorial noir corporate photography of a modern dimly lit executive boardroom at twilight with glass walls overlooking city buildings, a brass desk lamp illuminating a closed leather folder and dark slate table, sophisticated luxury tone, ultra realistic, no text, no watermark"
@@ -1806,35 +1799,35 @@
         },
         {
           id: "digital",
-          file: "digital.jpg",
+          file: "digital.jpeg",
           label: "03 · Digital / OSINT",
           ratio: "4:3",
           prompt: "Editorial noir photography of a private investigator hands typing on a matte black mechanical keyboard in a dark office, two monitors softly displaying abstract network node graphs and muted dark city map visualizations, warm subtle desk lighting, ultra realistic, no readable text, no watermark"
         },
         {
           id: "juridico",
-          file: "juridico.jpg",
+          file: "juridico.jpeg",
           label: "04 · Jurídico",
           ratio: "4:3",
           prompt: "Editorial noir still life on a dark walnut desk inside a classic law library, antique brass desk lamp casting warm light over tied cream legal dossiers, a black leather briefcase, black and gold fountain pen, and a brass magnifying glass, ultra realistic, no text, no watermark"
         },
         {
           id: "localizacion",
-          file: "localizacion.jpg",
+          file: "localizacion.jpeg",
           label: "05 · Localización",
           ratio: "4:3",
           prompt: "Editorial noir overhead angle still life on dark slate surface: an open vintage topographic map, antique brass compass, metal magnifying glass, matte black pen, and a rugged tablet in the background showing subtle muted route lines, warm directional light, ultra realistic, no text, no watermark"
         },
         {
           id: "medida",
-          file: "medida.jpg",
+          file: "medida.jpeg",
           label: "06 · A medida",
           ratio: "4:3",
           prompt: "Editorial noir flatlay on dark slate stone: an open blank cream leather-bound notebook, a black telephoto camera lens, a few moody black and white street surveillance photo prints, brass ruler, and brass mechanical pencil, crisp studio lighting, ultra realistic, no text, no watermark"
         },
         {
           id: "detectives-campo",
-          file: "detectives-campo.jpg",
+          file: "detectives-campo.jpeg",
           label: "Trabajo de campo",
           ratio: "16:9",
           prompt: "Editorial noir cinematic wide shot of two Spanish private detectives, a man and a woman in refined dark wool coats, investigating together and discreetly coordinating a surveillance next to a dark sedan parked under historic stone arcades at twilight, wet cobblestone reflections, warm amber lights, ultra realistic, no text, no watermark"
@@ -1848,7 +1841,7 @@
         },
         {
           id: "despacho",
-          file: "despacho.jpg",
+          file: "despacho.jpeg",
           label: "El despacho",
           ratio: "4:3",
           prompt: "Editorial noir portrait of a distinguished Spanish private detective in a dark jacket examining black and white printed photographs and manila case folders on a walnut desk illuminated by a warm brass banker lamp, classic wooden bookshelves and rainy window behind him, ultra realistic, no text, no watermark"
@@ -1925,6 +1918,16 @@
       SLOTS.forEach(s => { state[s.id] = { status: "pending", src: null }; });
 
       // =====================================================================
+      // CONTROL CENTRALIZADO DE SCROLL DEL BODY (MENÚ MÓVIL + MODALES)
+      // =====================================================================
+      const mobileMenu = document.getElementById("mobileMenu");
+      function updateBodyScrollLock() {
+        const menuOpen = mobileMenu.classList.contains("open");
+        const modalOpen = Boolean(document.querySelector(".modal-backdrop.open"));
+        document.body.style.overflow = (menuOpen || modalOpen) ? "hidden" : "";
+      }
+
+      // =====================================================================
       // UTILIDADES: TOAST
       // =====================================================================
       const toastEl = document.getElementById("toast");
@@ -1975,27 +1978,43 @@
       // =====================================================================
       // GESTIÓN DE SLOTS & COLA SECUENCIAL IA
       // =====================================================================
+      let currentModalSlotId = null;
+
+      function syncModalPhotoIfOpen(slotId, src) {
+        if (currentModalSlotId !== slotId) return;
+        const modalPhoto = document.getElementById("serviceModalPhoto");
+        const modalImg = document.getElementById("serviceModalImg");
+        if (src) {
+          modalPhoto.classList.remove("is-fallback");
+          modalImg.src = src;
+        } else {
+          modalPhoto.classList.add("is-fallback");
+        }
+      }
+
       function applySlotImage(slotId, src, status) {
         state[slotId] = { src, status };
         const wrap = document.querySelector(`.photo-slot[data-slot="${slotId}"]`);
         const img = document.getElementById(`img-${slotId}`);
-        if (img && src) {
+        if (img && src && img.getAttribute("src") !== src) {
           img.src = src;
         }
         if (wrap) {
           wrap.classList.remove("is-fallback", "is-generating");
           wrap.classList.add("is-loaded");
         }
+        syncModalPhotoIfOpen(slotId, src);
       }
 
-      function markSlotFallback(slotId) {
-        if (state[slotId].status === "local" || state[slotId].status === "ai") return;
-        state[slotId].status = "pending";
+      function markSlotFallback(slotId, force = false) {
+        if (!force && (state[slotId].status === "local" || state[slotId].status === "ai")) return;
+        state[slotId].status = "fallback";
         const wrap = document.querySelector(`.photo-slot[data-slot="${slotId}"]`);
         if (wrap) {
           wrap.classList.remove("is-loaded", "is-generating");
           wrap.classList.add("is-fallback");
         }
+        syncModalPhotoIfOpen(slotId, null);
       }
 
       const aiQueue = [];
@@ -2051,10 +2070,20 @@
             await dbSet(slotId, { src: dataUrl, status: "ai" });
             applySlotImage(slotId, dataUrl, "ai");
           } catch {
-            markSlotFallback(slotId);
+            markSlotFallback(slotId, true);
           }
         }
         isProcessingQueue = false;
+      }
+
+      async function handleSlotError(slotId) {
+        const cached = await dbGet(slotId);
+        if (cached && cached.src) {
+          applySlotImage(slotId, cached.src, cached.status || "ai");
+        } else {
+          markSlotFallback(slotId, true);
+          enqueueAI(slotId, false);
+        }
       }
 
       async function initSlots() {
@@ -2062,37 +2091,32 @@
           const img = document.getElementById(`img-${slot.id}`);
           if (!img) continue;
 
-          if (img.getAttribute("src") && img.getAttribute("src").startsWith("data:")) {
-            applySlotImage(slot.id, img.getAttribute("src"), "local");
+          const rawSrc = img.getAttribute("src") || "";
+          if (rawSrc.startsWith("data:")) {
+            applySlotImage(slot.id, rawSrc, "local");
             continue;
           }
 
-          img.addEventListener("load", () => {
-            if (img.src.startsWith("data:")) return;
-            applySlotImage(slot.id, img.src, "local");
-          }, { once: true });
-
-          img.addEventListener("error", async () => {
-            const cached = await dbGet(slot.id);
-            if (cached && cached.src) {
-              applySlotImage(slot.id, cached.src, cached.status || "ai");
-            } else {
-              markSlotFallback(slot.id);
-              enqueueAI(slot.id, false);
+          img.onload = () => {
+            if (img.naturalWidth > 0) {
+              const status = img.src.startsWith("data:") ? "ai" : "local";
+              applySlotImage(slot.id, img.src, status);
             }
-          }, { once: true });
+          };
+
+          img.onerror = () => {
+            if (img.src.startsWith("data:")) {
+              markSlotFallback(slot.id, true);
+              return;
+            }
+            handleSlotError(slot.id);
+          };
 
           if (img.complete) {
             if (img.naturalWidth > 0) {
               applySlotImage(slot.id, img.src, "local");
             } else {
-              const cached = await dbGet(slot.id);
-              if (cached && cached.src) {
-                applySlotImage(slot.id, cached.src, cached.status || "ai");
-              } else {
-                markSlotFallback(slot.id);
-                enqueueAI(slot.id, false);
-              }
+              handleSlotError(slot.id);
             }
           }
         }
@@ -2116,12 +2140,11 @@
       updateHeader();
 
       const menuToggle = document.getElementById("menuToggle");
-      const mobileMenu = document.getElementById("mobileMenu");
       const setMenu = (open) => {
         mobileMenu.classList.toggle("open", open);
         mobileMenu.setAttribute("aria-hidden", String(!open));
         menuToggle.setAttribute("aria-expanded", String(open));
-        document.body.style.overflow = open ? "hidden" : "";
+        updateBodyScrollLock();
       };
       menuToggle.addEventListener("click", () => setMenu(true));
       document.getElementById("mobileClose").addEventListener("click", () => setMenu(false));
@@ -2138,13 +2161,17 @@
       }, { threshold: 0.1 });
       document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 
-      // Filtros de servicios
+      // Filtros de servicios accesibles (role="tab", aria-selected)
       const filterBtns = document.querySelectorAll(".filter-btn");
       const cards = document.querySelectorAll(".service-card");
       filterBtns.forEach(btn => {
         btn.addEventListener("click", () => {
-          filterBtns.forEach(b => b.classList.remove("active"));
+          filterBtns.forEach(b => {
+            b.classList.remove("active");
+            b.setAttribute("aria-selected", "false");
+          });
           btn.classList.add("active");
+          btn.setAttribute("aria-selected", "true");
           const f = btn.dataset.filter;
           cards.forEach(c => {
             const cats = (c.dataset.cat || "").split(" ");
@@ -2154,10 +2181,18 @@
       });
 
       // Modales
-      const openModal = (el) => { el.classList.add("open"); el.setAttribute("aria-hidden", "false"); document.body.style.overflow = "hidden"; };
+      const openModal = (el) => {
+        el.classList.add("open");
+        el.setAttribute("aria-hidden", "false");
+        updateBodyScrollLock();
+      };
       const closeModals = () => {
-        document.querySelectorAll(".modal-backdrop.open").forEach(m => { m.classList.remove("open"); m.setAttribute("aria-hidden", "true"); });
-        document.body.style.overflow = "";
+        document.querySelectorAll(".modal-backdrop.open").forEach(m => {
+          m.classList.remove("open");
+          m.setAttribute("aria-hidden", "true");
+        });
+        currentModalSlotId = null;
+        updateBodyScrollLock();
       };
       document.querySelectorAll("[data-close-modal]").forEach(b => b.addEventListener("click", closeModals));
       document.querySelectorAll(".modal-backdrop").forEach(m => m.addEventListener("click", e => { if (e.target === m) closeModals(); }));
@@ -2168,24 +2203,58 @@
         }
       });
 
-      // Modal de servicios
+      // Modal de servicios con fallback onerror
       const serviceModal = document.getElementById("serviceModal");
+      const modalPhoto = document.getElementById("serviceModalPhoto");
+      const modalImg = document.getElementById("serviceModalImg");
+      const modalFallbackFile = document.getElementById("serviceModalFallbackFile");
+      const modalFallbackTitle = document.getElementById("serviceModalFallbackTitle");
+      const modalRetryBtn = document.getElementById("serviceModalRetryBtn");
       let currentServiceOption = "";
+
+      modalImg.addEventListener("load", () => {
+        if (modalImg.naturalWidth > 0) {
+          modalPhoto.classList.remove("is-fallback");
+        }
+      });
+      modalImg.addEventListener("error", () => {
+        modalPhoto.classList.add("is-fallback");
+      });
+      modalRetryBtn.addEventListener("click", () => {
+        if (currentModalSlotId) {
+          showToast(`Generando imagen para ${currentModalSlotId}…`);
+          enqueueAI(currentModalSlotId, true);
+        }
+      });
+
       document.querySelectorAll(".service-action").forEach(btn => {
         btn.addEventListener("click", () => {
           const data = SERVICE_DETAILS[btn.dataset.service];
           if (!data) return;
           currentServiceOption = data.option;
+          currentModalSlotId = data.slot;
+
           document.getElementById("serviceModalEyebrow").textContent = data.eyebrow;
           document.getElementById("serviceModalTitle").textContent = data.title;
           document.getElementById("serviceModalDesc").textContent = data.desc;
           document.getElementById("serviceModalBullets").innerHTML = data.bullets.map(b => `<li>${b}</li>`).join("");
-          const modalImg = document.getElementById("serviceModalImg");
-          modalImg.src = state[data.slot].src || `img/${data.slot}.jpg`;
+          const slotInfo = SLOTS.find(s => s.id === data.slot);
+          modalFallbackFile.textContent = slotInfo ? `img/${slotInfo.file}` : `img/${data.slot}.jpeg`;
+          modalFallbackTitle.textContent = data.title;
           modalImg.alt = data.title;
+
+          const resolvedSrc = state[data.slot]?.src;
+          if (resolvedSrc) {
+            modalPhoto.classList.remove("is-fallback");
+            modalImg.src = resolvedSrc;
+          } else {
+            modalPhoto.classList.add("is-fallback");
+            modalImg.src = "";
+          }
           openModal(serviceModal);
         });
       });
+
       document.getElementById("serviceModalCta").addEventListener("click", () => {
         closeModals();
         const select = document.getElementById("servicio");
