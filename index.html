@@ -1,0 +1,2638 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Servicios profesionales de investigación privada en Miranda de Ebro, Burgos, País Vasco y toda España. Investigaciones empresariales, particulares, digitales y apoyo jurídico.">
+  <meta name="theme-color" content="#121416">
+  <meta property="og:title" content="DATA77 | Investigación Privada">
+  <meta property="og:description" content="Investigación privada en Burgos, País Vasco, provincias limítrofes y toda España. Sede en Calle Colón, 6, Miranda de Ebro.">
+  <title>DATA77 | Investigación Privada en Burgos, País Vasco y toda España</title>
+
+  <!-- Tipografías Editoriales: Cormorant Garamond + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* =====================================================================
+       SISTEMA DE DISEÑO — EDITORIAL NOIR CONTEMPORÁNEO
+       ===================================================================== */
+    :root {
+      --bg-carbon: #121416;
+      --bg-graphite: #1a1d20;
+      --bg-ivory: #eeeae2;
+      --bg-ivory-card: #f6f3ec;
+      --ink-light: #f4f1eb;
+      --ink-muted: #a6a8a7;
+      --ink-dark: #181a1c;
+      --ink-dark-muted: #585b58;
+      --accent: #c5a477;
+      --accent-deep: #94744c;
+      --accent-hover: #d8bc94;
+      --line-dark: rgba(255, 255, 255, 0.11);
+      --line-gold: rgba(197, 164, 119, 0.30);
+      --line-ivory: rgba(24, 26, 28, 0.12);
+      --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+      --max-w: 1240px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --r-sm: 4px;
+      --r-md: 8px;
+      --r-lg: 12px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--bg-carbon); }
+    body {
+      margin: 0;
+      background: var(--bg-carbon);
+      color: var(--ink-light);
+      font-family: var(--font-sans);
+      font-weight: 400;
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+    button { cursor: pointer; }
+    img { display: block; max-width: 100%; }
+
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+    .wrap {
+      width: min(var(--max-w), calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+    .eyebrow.dark { color: var(--accent-deep); }
+    .eyebrow.dark::before { background: var(--accent-deep); }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      margin: 0;
+    }
+
+    /* Botones con línea/brillo sutil */
+    .btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 28px;
+      border-radius: var(--r-sm);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border: 1px solid transparent;
+      overflow: hidden;
+      transition: transform 0.35s var(--ease), background 0.35s var(--ease), color 0.35s var(--ease), border-color 0.35s var(--ease), box-shadow 0.35s var(--ease);
+    }
+    .btn::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.22) 50%, transparent 100%);
+      transform: translateX(-110%);
+      transition: transform 0.7s var(--ease);
+    }
+    .btn:hover::after { transform: translateX(110%); }
+    .btn-primary {
+      background: var(--accent);
+      color: #121416;
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px -12px rgba(197, 164, 119, 0.55);
+    }
+    .btn-outline {
+      background: transparent;
+      border-color: rgba(244, 241, 235, 0.34);
+      color: var(--ink-light);
+    }
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(197, 164, 119, 0.06);
+    }
+    .btn-sm {
+      padding: 9px 14px;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+    }
+
+    /* Animación Reveal suave */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+    }
+    .reveal.in-view { opacity: 1; transform: translateY(0); }
+    .reveal-d1 { transition-delay: 0.1s; }
+    .reveal-d2 { transition-delay: 0.2s; }
+    .reveal-d3 { transition-delay: 0.3s; }
+
+    /* =====================================================================
+       SLOTS FOTOGRÁFICOS, SHIMMER & FALLBACK EDITORIAL
+       ===================================================================== */
+    .photo-slot {
+      position: relative;
+      background: #14171a;
+      overflow: hidden;
+    }
+    .photo-slot::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, #15181b 25%, #23272c 45%, #15181b 65%);
+      background-size: 200% 100%;
+      animation: shimmer 1.8s infinite linear;
+      z-index: 1;
+      transition: opacity 0.45s ease;
+    }
+    .photo-slot.is-loaded::before,
+    .photo-slot.is-fallback::before {
+      opacity: 0;
+      pointer-events: none;
+    }
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    .photo-slot img {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 0.6s ease, transform 0.75s var(--ease);
+    }
+    .photo-slot.is-loaded img { opacity: 1; }
+    .photo-slot.is-fallback img { opacity: 0; pointer-events: none; }
+
+    /* Tarjeta editorial elegante si no hay foto cargada */
+    .slot-fallback-ui {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(197, 164, 119, 0.12), transparent 65%),
+        linear-gradient(160deg, #1b1f23 0%, #111316 100%);
+      border: 1px dashed rgba(197, 164, 119, 0.35);
+      gap: 10px;
+    }
+    .photo-slot.is-fallback .slot-fallback-ui { display: flex; }
+    .slot-fallback-file {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border: 1px solid var(--line-gold);
+      border-radius: 2px;
+      background: rgba(18, 20, 22, 0.75);
+    }
+    .slot-fallback-title {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      color: var(--ink-light);
+      line-height: 1.2;
+    }
+    .slot-fallback-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .slot-mini-btn {
+      padding: 7px 12px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      border: 1px solid var(--line-gold);
+      background: rgba(18, 20, 22, 0.85);
+      color: var(--accent);
+      transition: all 0.25s ease;
+    }
+    .slot-mini-btn:hover {
+      background: var(--accent);
+      color: #121416;
+    }
+    .slot-status-pill {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      z-index: 4;
+      padding: 4px 9px;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      background: rgba(18, 20, 22, 0.78);
+      border: 1px solid var(--line-gold);
+      color: var(--accent);
+      backdrop-filter: blur(6px);
+      display: none;
+    }
+    .photo-slot.is-generating .slot-status-pill { display: inline-flex; }
+
+    /* =====================================================================
+       1. HEADER FIJO
+       ===================================================================== */
+    .site-header {
+      position: fixed;
+      inset: 0 0 auto 0;
+      height: 82px;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      background: rgba(18, 20, 22, 0.28);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      transition: height 0.35s var(--ease), background 0.35s var(--ease), border-color 0.35s var(--ease), backdrop-filter 0.35s var(--ease);
+    }
+    .site-header.scrolled {
+      height: 68px;
+      background: rgba(15, 17, 19, 0.90);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom-color: var(--line-gold);
+    }
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 13px;
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--accent);
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 500;
+      background: rgba(197, 164, 119, 0.06);
+      border-radius: 2px;
+    }
+
+    .brand-svg {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+      display: block;
+    }
+    .foot-brand-svg {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      display: block;
+    }
+    .hero-license {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 14px;
+      margin-top: 16px;
+      padding: 8px 14px;
+      border: 1px solid var(--line-gold);
+      background: rgba(18, 20, 22, 0.72);
+      border-radius: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+      backdrop-filter: blur(6px);
+    }
+    .hero-license span.val { color: var(--accent); }
+    .hero-license span.sep { color: var(--line-gold); }
+    .hero-emblem {
+      width: 78px;
+      height: 78px;
+      margin-bottom: 18px;
+      filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.5));
+    }
+
+    .brand-text { display: flex; flex-direction: column; line-height: 1.08; }
+    .brand-name { font-size: 16px; font-weight: 600; letter-spacing: 0.2em; color: var(--accent); }
+    .brand-sub { font-size: 8.5px; letter-spacing: 0.19em; color: #dcd9d2; text-transform: uppercase; margin-top: 3px; }
+
+    .nav-links { display: flex; align-items: center; gap: 22px; }
+    .nav-links a {
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: #dcd9d2;
+      position: relative;
+      padding: 6px 0;
+      transition: color 0.3s ease;
+      white-space: nowrap;
+    }
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1px;
+      background: var(--accent);
+      transition: width 0.3s var(--ease);
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cta {
+      padding: 10px 16px;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      white-space: nowrap;
+      transition: all 0.3s var(--ease);
+    }
+    .nav-cta:hover { background: var(--accent); color: #121416; }
+
+    .menu-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--line-dark);
+      background: transparent;
+      color: var(--ink-light);
+      border-radius: 4px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Drawer menú móvil */
+    .mobile-menu {
+      position: fixed;
+      inset: 0;
+      z-index: 250;
+      background: rgba(12, 14, 16, 0.97);
+      backdrop-filter: blur(18px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 40px 28px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-14px);
+      transition: all 0.35s var(--ease);
+    }
+    .mobile-menu.open { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .mobile-close {
+      position: absolute;
+      top: 22px;
+      right: 22px;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--line-dark);
+      background: transparent;
+      color: var(--ink-light);
+      font-size: 22px;
+      border-radius: 4px;
+    }
+    .mobile-nav { display: flex; flex-direction: column; gap: 16px; margin-bottom: 32px; }
+    .mobile-nav a {
+      font-family: var(--font-serif);
+      font-size: 32px;
+      border-bottom: 1px solid var(--line-dark);
+      padding-bottom: 10px;
+    }
+    .mobile-nav a:hover { color: var(--accent); }
+
+    /* =====================================================================
+       2. HERO (#inicio)
+       ===================================================================== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 130px 0 80px;
+      overflow: hidden;
+      background: var(--bg-carbon);
+    }
+    .hero-bg-slot {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .hero-bg-slot img {
+      object-position: center;
+      filter: brightness(0.68) contrast(1.06);
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      background:
+        linear-gradient(95deg, rgba(14, 16, 18, 0.96) 0%, rgba(14, 16, 18, 0.80) 46%, rgba(14, 16, 18, 0.25) 100%),
+        linear-gradient(0deg, #121416 0%, transparent 30%, rgba(14, 16, 18, 0.35) 100%);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 4;
+      max-width: 720px;
+    }
+    .hero h1 {
+      font-size: clamp(48px, 6.8vw, 88px);
+      line-height: 1.02;
+      letter-spacing: -0.025em;
+      margin: 22px 0 24px;
+    }
+    .hero h1 em { color: var(--accent); font-style: italic; }
+    .hero-lead {
+      font-size: 16px;
+      color: #cbc9c2;
+      max-width: 570px;
+      line-height: 1.78;
+      margin: 0 0 36px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+    .hero-strip {
+      margin-top: 68px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 18px;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #c2c0b9;
+    }
+    .hero-strip span.sep { color: var(--accent); font-weight: 700; }
+
+    /* =====================================================================
+       SECCIONES BASE
+       ===================================================================== */
+    .section { padding: 108px 0; position: relative; }
+    .section-carbon { background: var(--bg-carbon); color: var(--ink-light); }
+    .section-graphite { background: var(--bg-graphite); color: var(--ink-light); }
+    .section-ivory { background: var(--bg-ivory); color: var(--ink-dark); }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 36px;
+      margin-bottom: 46px;
+    }
+    .section-title {
+      font-size: clamp(36px, 4.3vw, 56px);
+      line-height: 1.07;
+      margin-top: 14px;
+      letter-spacing: -0.015em;
+    }
+    .section-intro {
+      max-width: 420px;
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--ink-muted);
+    }
+    .section-ivory .section-intro { color: var(--ink-dark-muted); }
+
+    /* =====================================================================
+       3. ÁREAS DE INVESTIGACIÓN (#servicios)
+       ===================================================================== */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 36px;
+    }
+    .filter-btn {
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 1px solid var(--line-ivory);
+      background: transparent;
+      color: var(--ink-dark-muted);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: all 0.3s var(--ease);
+    }
+    .filter-btn:hover { border-color: var(--accent-deep); color: var(--ink-dark); }
+    .filter-btn.active {
+      background: var(--ink-dark);
+      border-color: var(--ink-dark);
+      color: var(--ink-light);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .service-card {
+      background: var(--bg-ivory-card);
+      border: 1px solid var(--line-ivory);
+      border-radius: var(--r-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease), border-color 0.4s var(--ease);
+    }
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 48px -22px rgba(18, 20, 22, 0.28);
+      border-color: rgba(148, 116, 76, 0.5);
+    }
+    .service-card.hidden { display: none; }
+    .service-media { aspect-ratio: 4 / 3; }
+    .service-card:hover .service-media img { transform: scale(1.06); }
+    .service-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      z-index: 4;
+      padding: 6px 11px;
+      background: rgba(18, 20, 22, 0.80);
+      border: 1px solid var(--line-gold);
+      color: var(--accent);
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      backdrop-filter: blur(6px);
+    }
+    .service-body {
+      padding: 26px 24px 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .service-body h3 { font-size: 27px; color: var(--ink-dark); line-height: 1.15; margin-bottom: 10px; }
+    .service-body p { font-size: 13.5px; color: var(--ink-dark-muted); margin: 0 0 22px; line-height: 1.65; }
+    .service-action {
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1px solid var(--line-ivory);
+      width: 100%;
+      background: transparent;
+      border-left: 0;
+      border-right: 0;
+      border-bottom: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-deep);
+      transition: color 0.3s ease;
+    }
+    .service-action:hover { color: var(--ink-dark); }
+
+    /* =====================================================================
+       4. TRABAJO DE CAMPO (#campo)
+       ===================================================================== */
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 56px;
+      align-items: center;
+    }
+    .field-media-wrap {
+      position: relative;
+    }
+    .field-media-wrap::before {
+      content: "";
+      position: absolute;
+      inset: 14px -14px -14px 14px;
+      border: 1px solid var(--line-gold);
+      border-radius: var(--r-sm);
+      pointer-events: none;
+    }
+    .field-media {
+      aspect-ratio: 16 / 9;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--line-dark);
+    }
+    .field-copy p {
+      color: #c2c4c1;
+      font-size: 14.5px;
+      line-height: 1.78;
+      margin: 20px 0;
+    }
+    .field-points {
+      list-style: none;
+      padding: 0;
+      margin: 24px 0 32px;
+      display: grid;
+      gap: 12px;
+    }
+    .field-points li {
+      padding: 12px 16px;
+      border-left: 2px solid var(--accent);
+      background: rgba(255, 255, 255, 0.025);
+      font-size: 13px;
+      color: #dedbd4;
+    }
+
+    /* =====================================================================
+       5. COBERTURA TERRITORIAL (#territorio)
+       ===================================================================== */
+    .territory-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .territory-media {
+      aspect-ratio: 4 / 3;
+      border-radius: var(--r-md);
+      border: 1px solid var(--line-dark);
+    }
+    .territory-label {
+      position: absolute;
+      bottom: 18px;
+      left: 18px;
+      z-index: 4;
+      padding: 8px 14px;
+      background: rgba(18, 20, 22, 0.84);
+      border: 1px solid var(--line-gold);
+      color: var(--accent);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      backdrop-filter: blur(8px);
+    }
+    .areas-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 28px 0 20px;
+    }
+    .area-btn {
+      text-align: left;
+      padding: 16px 18px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--line-dark);
+      background: rgba(255, 255, 255, 0.02);
+      color: var(--ink-light);
+      transition: all 0.3s var(--ease);
+    }
+    .area-btn:hover { border-color: var(--line-gold); background: rgba(197, 164, 119, 0.05); }
+    .area-btn.selected { border-color: var(--accent); background: rgba(197, 164, 119, 0.14); }
+    .area-btn strong { display: block; color: var(--accent); font-size: 13px; font-weight: 600; }
+    .area-btn small { display: block; color: var(--ink-muted); font-size: 11px; margin-top: 3px; }
+    .zone-note {
+      font-size: 12px;
+      color: #d6d3cc;
+      padding: 12px 16px;
+      border: 1px dashed var(--line-gold);
+      border-radius: var(--r-sm);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* =====================================================================
+       6. METODOLOGÍA (#metodo)
+       ===================================================================== */
+    .method-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 26px;
+      margin-top: 50px;
+    }
+    .method-step {
+      border-top: 2px solid var(--accent);
+      padding-top: 24px;
+      transition: transform 0.35s var(--ease);
+    }
+    .method-step:hover { transform: translateY(-4px); }
+    .method-num {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 32px;
+      color: var(--accent);
+      line-height: 1;
+      display: block;
+      margin-bottom: 16px;
+    }
+    .method-step h3 { font-size: 25px; margin-bottom: 10px; }
+    .method-step p { font-size: 13.5px; color: var(--ink-muted); margin: 0; line-height: 1.65; }
+
+    /* =====================================================================
+       7. EL DESPACHO Y MARCO LEGAL (#despacho)
+       ===================================================================== */
+    .office-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .office-media {
+      aspect-ratio: 4 / 3;
+      border-radius: var(--r-md);
+      border: 1px solid var(--line-ivory);
+      box-shadow: 0 24px 48px -24px rgba(18, 20, 22, 0.35);
+    }
+    .office-copy p {
+      font-size: 14.5px;
+      color: var(--ink-dark-muted);
+      line-height: 1.8;
+      margin: 20px 0;
+    }
+    .legal-box {
+      margin-top: 26px;
+      padding: 20px 22px;
+      border-left: 2px solid var(--accent-deep);
+      background: rgba(148, 116, 76, 0.08);
+      font-size: 13px;
+      color: var(--ink-dark);
+    }
+
+    /* =====================================================================
+       8. PREGUNTAS FRECUENTES (#faq)
+       ===================================================================== */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 64px;
+      align-items: start;
+    }
+    .faq-list { border-top: 1px solid var(--line-dark); }
+    .faq-item { border-bottom: 1px solid var(--line-dark); }
+    .faq-trigger {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      padding: 24px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      text-align: left;
+      font-family: var(--font-serif);
+      font-size: 24px;
+      color: var(--ink-light);
+      line-height: 1.25;
+    }
+    .faq-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--line-gold);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      color: var(--accent);
+      flex-shrink: 0;
+      transition: transform 0.35s var(--ease), background 0.35s var(--ease), color 0.35s var(--ease);
+    }
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+      background: var(--accent);
+      color: #121416;
+    }
+    .faq-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.4s var(--ease);
+    }
+    .faq-item.open .faq-panel { grid-template-rows: 1fr; }
+    .faq-panel-inner { overflow: hidden; }
+    .faq-panel-inner p {
+      margin: 0;
+      padding: 0 0 24px;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      line-height: 1.75;
+    }
+
+    /* =====================================================================
+       9. CONTACTO CONFIDENCIAL (#contacto)
+       ===================================================================== */
+    .contact-section {
+      padding: 108px 0;
+      background:
+        radial-gradient(circle at 80% 20%, rgba(197, 164, 119, 0.08), transparent 45%),
+        linear-gradient(180deg, #16191c 0%, #101214 100%);
+      border-top: 1px solid var(--line-dark);
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 68px;
+      align-items: start;
+    }
+    .contact-info p {
+      color: #c1c3c0;
+      font-size: 14.5px;
+      line-height: 1.75;
+      margin: 20px 0;
+    }
+    .contact-card {
+      margin-top: 28px;
+      padding: 24px;
+      border-left: 2px solid var(--accent);
+      background: rgba(255, 255, 255, 0.03);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+    .contact-card strong {
+      color: var(--accent);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .contact-form {
+      border: 1px solid var(--line-gold);
+      background: rgba(18, 20, 22, 0.85);
+      padding: 36px 32px;
+      border-radius: var(--r-md);
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .field { margin-bottom: 18px; }
+    .field label {
+      display: block;
+      color: var(--accent);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 7px;
+    }
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 13px 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--line-dark);
+      border-radius: var(--r-sm);
+      color: var(--ink-light);
+      font-size: 13.5px;
+      transition: border-color 0.3s ease, background 0.3s ease;
+    }
+    .field select option { background: #1a1d20; color: var(--ink-light); }
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: rgba(255, 255, 255, 0.07);
+    }
+    .field textarea { min-height: 105px; resize: vertical; }
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 12px;
+      color: #bdbbb4;
+      margin: 8px 0 22px;
+    }
+    .check-row input { margin-top: 3px; accent-color: var(--accent); }
+    .form-note { font-size: 11px; color: #8c8f8d; margin: 14px 0 0; line-height: 1.55; }
+
+    /* =====================================================================
+       10. FOOTER
+       ===================================================================== */
+    footer {
+      background: #0c0e10;
+      border-top: 1px solid var(--line-dark);
+      padding: 40px 0 30px;
+      color: #9b9d9b;
+      font-size: 12px;
+    }
+    .foot-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .foot-links { display: flex; gap: 18px; }
+    .foot-links button {
+      background: transparent;
+      border: 0;
+      color: #bcbab3;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0;
+    }
+    .foot-links button:hover { color: var(--accent); }
+    .foot-bottom {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 11px;
+      color: #777a78;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* =====================================================================
+       MODALES & TOAST
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 600;
+      background: rgba(8, 10, 12, 0.84);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s var(--ease);
+    }
+    .modal-backdrop.open { opacity: 1; pointer-events: auto; }
+    .modal-box {
+      width: min(680px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #171a1d;
+      border: 1px solid var(--line-gold);
+      border-radius: var(--r-md);
+      padding: 32px;
+      position: relative;
+      transform: translateY(16px);
+      transition: transform 0.35s var(--ease);
+    }
+    .modal-backdrop.open .modal-box { transform: translateY(0); }
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--line-dark);
+      background: transparent;
+      color: var(--ink-light);
+      font-size: 18px;
+    }
+    .modal-close:hover { border-color: var(--accent); color: var(--accent); }
+    .modal-photo {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--r-sm);
+      overflow: hidden;
+      background: #101214;
+      margin: 16px 0 20px;
+      border: 1px solid var(--line-dark);
+    }
+    .modal-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .modal-box h3 { font-size: 34px; margin: 10px 0 12px; line-height: 1.1; }
+    .modal-box p { font-size: 14px; color: #c4c6c3; line-height: 1.7; }
+    .modal-list {
+      margin: 18px 0 24px;
+      padding: 16px 18px;
+      border: 1px solid var(--line-dark);
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: var(--r-sm);
+    }
+    .modal-list h4 {
+      font-family: var(--font-sans);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .modal-list ul { margin: 0; padding-left: 18px; font-size: 13px; color: #dedbd4; display: grid; gap: 5px; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translate(-50%, 100px);
+      z-index: 800;
+      min-width: 280px;
+      max-width: min(480px, calc(100% - 32px));
+      padding: 14px 22px;
+      border-radius: var(--r-sm);
+      background: rgba(18, 20, 22, 0.96);
+      border: 1px solid var(--accent);
+      color: var(--ink-light);
+      font-size: 13px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      transition: transform 0.35s var(--ease), opacity 0.35s var(--ease);
+      text-align: center;
+    }
+    .toast.show { transform: translate(-50%, 0); opacity: 1; }
+    .toast.error { border-color: #d67676; }
+
+    /* =====================================================================
+       GESTOR FLOTANTE DE IMÁGENES
+       ===================================================================== */
+    .manager-fab {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 400;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: rgba(18, 20, 22, 0.94);
+      border: 1px solid var(--line-gold);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(10px);
+      transition: all 0.3s var(--ease);
+    }
+    .manager-fab:hover { background: var(--accent); color: #121416; transform: translateY(-2px); }
+
+    .manager-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(460px, 100%);
+      z-index: 550;
+      background: #14171a;
+      border-left: 1px solid var(--line-gold);
+      box-shadow: -20px 0 60px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(102%);
+      transition: transform 0.4s var(--ease);
+    }
+    .manager-drawer.open { transform: translateX(0); }
+    .manager-head {
+      padding: 20px 22px;
+      border-bottom: 1px solid var(--line-dark);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .manager-head h3 { font-size: 24px; color: var(--ink-light); }
+    .manager-actions {
+      padding: 14px 22px;
+      border-bottom: 1px solid var(--line-dark);
+      display: grid;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .manager-btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .manager-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 22px;
+      display: grid;
+      gap: 12px;
+    }
+    .slot-item {
+      display: grid;
+      grid-template-columns: 74px 1fr;
+      gap: 12px;
+      padding: 10px;
+      border: 1px solid var(--line-dark);
+      border-radius: var(--r-sm);
+      background: rgba(255, 255, 255, 0.02);
+      align-items: center;
+    }
+    .slot-thumb {
+      width: 74px;
+      height: 54px;
+      border-radius: 3px;
+      overflow: hidden;
+      background: #0d0f11;
+      border: 1px solid var(--line-dark);
+      display: grid;
+      place-items: center;
+      font-size: 9px;
+      color: var(--ink-muted);
+    }
+    .slot-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .slot-info-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .slot-info-name { font-size: 12px; font-weight: 600; color: var(--ink-light); }
+    .slot-badge {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border-radius: 2px;
+      border: 1px solid var(--line-dark);
+      color: var(--ink-muted);
+    }
+    .slot-badge.local, .slot-badge.ai, .slot-badge.upload {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(197, 164, 119, 0.1);
+    }
+    .slot-badge.generating { border-color: #d8bc94; color: #f4f1eb; }
+    .slot-file-label {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10px;
+      color: #8f9290;
+      margin: 2px 0 6px;
+      display: block;
+    }
+    .slot-btns { display: flex; gap: 6px; }
+    .slot-btns button, .slot-btns label {
+      padding: 4px 8px;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1px solid var(--line-dark);
+      border-radius: 2px;
+      background: transparent;
+      color: #d7d4cc;
+      cursor: pointer;
+    }
+    .slot-btns button:hover, .slot-btns label:hover { border-color: var(--accent); color: var(--accent); }
+    .manager-foot {
+      padding: 16px 22px;
+      border-top: 1px solid var(--line-dark);
+      background: #101214;
+      display: grid;
+      gap: 10px;
+    }
+    .export-check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: #bdbbb4;
+    }
+    .export-check input { accent-color: var(--accent); }
+
+    /* =====================================================================
+       RESPONSIVE
+       ===================================================================== */
+    @media (max-width: 1060px) {
+      .nav-links, .nav-cta { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .field-grid, .territory-grid, .office-grid, .faq-grid, .contact-grid { grid-template-columns: 1fr; gap: 44px; }
+      .method-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .wrap { width: min(var(--max-w), calc(100% - 32px)); }
+      .section { padding: 78px 0; }
+      .section-head { flex-direction: column; align-items: flex-start; gap: 14px; }
+      .services-grid, .areas-grid, .method-grid, .form-row { grid-template-columns: 1fr; }
+      .contact-form, .modal-box { padding: 24px 18px; }
+      .manager-fab { right: 14px; bottom: 14px; padding: 10px 14px; font-size: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =====================================================================
+       1. HEADER FIJO
+       ===================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="wrap nav-bar">
+      <a href="#inicio" class="brand" aria-label="DATA77 Investigación Privada">
+        <svg class="brand-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <circle cx="50" cy="50" r="46" stroke="#c5a477" stroke-width="2.2"/>
+  <circle cx="50" cy="50" r="40" stroke="#c5a477" stroke-width="1.2"/>
+  <!-- Crosshair ticks -->
+  <line x1="50" y1="10" x2="50" y2="17" stroke="#c5a477" stroke-width="1.8"/>
+  <line x1="50" y1="83" x2="50" y2="90" stroke="#c5a477" stroke-width="1.8"/>
+  <line x1="10" y1="50" x2="17" y2="50" stroke="#c5a477" stroke-width="1.8"/>
+  <line x1="83" y1="50" x2="90" y2="50" stroke="#c5a477" stroke-width="1.8"/>
+  <!-- Stylized fingerprint arcs -->
+  <path d="M31 48c0-11 8.5-19 19-19s19 8 19 19c0 8-2.5 14-6 18" stroke="#c5a477" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M36 52c0-8.5 6.3-15 14-15s14 6.5 14 15c0 6-2 11.5-5.5 15.5" stroke="#c5a477" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M41 51c0-5.5 4-9.5 9-9.5s9 4 9 9.5c0 4.5-1.5 8.5-4.5 12" stroke="#c5a477" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M26 51c0 6 1.8 11.8 5 16.5" stroke="#c5a477" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M46 53c0 3 1 6 3 8.5" stroke="#c5a477" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M36 69c3.5 3 8.5 4.8 14 4.8 2 0 4-.2 5.8-.7" stroke="#c5a477" stroke-width="1.4" stroke-linecap="round"/>
+  <!-- Center crosshair -->
+  <circle cx="50" cy="50" r="11" stroke="#c5a477" stroke-width="1.3"/>
+  <line x1="50" y1="35" x2="50" y2="44" stroke="#c5a477" stroke-width="1.5"/>
+  <line x1="50" y1="56" x2="50" y2="65" stroke="#c5a477" stroke-width="1.5"/>
+  <line x1="35" y1="50" x2="44" y2="50" stroke="#c5a477" stroke-width="1.5"/>
+  <line x1="56" y1="50" x2="65" y2="50" stroke="#c5a477" stroke-width="1.5"/>
+  <line x1="47" y1="50" x2="53" y2="50" stroke="#c5a477" stroke-width="1.5"/>
+  <line x1="50" y1="47" x2="50" y2="53" stroke="#c5a477" stroke-width="1.5"/>
+</svg>
+        <span class="brand-text">
+          <span class="brand-name">DATA77</span>
+          <span class="brand-sub">Investigación Privada</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#servicios">Servicios</a>
+        <a href="#campo">Trabajo de campo</a>
+        <a href="#territorio">Cobertura</a>
+        <a href="#metodo">Metodología</a>
+        <a href="#despacho">El despacho</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <a href="#contacto" class="nav-cta">Consulta confidencial</a>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Menú Móvil -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <button class="mobile-close" id="mobileClose" type="button" aria-label="Cerrar menú">&times;</button>
+    <nav class="mobile-nav" aria-label="Navegación móvil">
+      <a href="#servicios">Servicios</a>
+      <a href="#campo">Trabajo de campo</a>
+      <a href="#territorio">Cobertura</a>
+      <a href="#metodo">Metodología</a>
+      <a href="#despacho">El despacho</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contacto">Consulta confidencial</a>
+    </nav>
+    <p style="font-size:11px; color:var(--ink-muted); letter-spacing:0.14em; text-transform:uppercase;">
+      Calle Colón, 6 · Miranda de Ebro (Burgos)
+    </p>
+  </div>
+
+  <main>
+    <!-- =====================================================================
+         2. HERO (#inicio)
+         ===================================================================== -->
+    <section class="hero" id="inicio">
+      <div class="hero-bg-slot photo-slot" data-slot="hero">
+        <img id="img-hero" src="img/hero.jpg" alt="Detective privado español vigilando desde un coche al atardecer con cámara réflex y teleobjetivo">
+        <div class="slot-fallback-ui">
+          <span class="slot-fallback-file">img/hero.jpg</span>
+          <span class="slot-fallback-title">Detective en vigilancia (16:9)</span>
+          <div class="slot-fallback-actions">
+            <button type="button" class="slot-mini-btn" data-upload-slot="hero">Cargar imagen</button>
+            <button type="button" class="slot-mini-btn" data-gen-slot="hero">Reintentar IA</button>
+          </div>
+        </div>
+        <span class="slot-status-pill">Generando IA…</span>
+      </div>
+      <div class="hero-overlay"></div>
+
+      <div class="wrap">
+        <div class="hero-content">
+          <div class="hero-emblem"><svg style="width:100%;height:100%;" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <circle cx="50" cy="50" r="46" stroke="#c5a477" stroke-width="2.2"/>
+  <circle cx="50" cy="50" r="40" stroke="#c5a477" stroke-width="1.2"/>
+  <!-- Crosshair ticks -->
+  <line x1="50" y1="10" x2="50" y2="17" stroke="#c5a477" stroke-width="1.8"/>
+  <line x1="50" y1="83" x2="50" y2="90" stroke="#c5a477" stroke-width="1.8"/>
+  <line x1="10" y1="50" x2="17" y2="50" stroke="#c5a477" stroke-width="1.8"/>
+  <line x1="83" y1="50" x2="90" y2="50" stroke="#c5a477" stroke-width="1.8"/>
+  <!-- Stylized fingerprint arcs -->
+  <path d="M31 48c0-11 8.5-19 19-19s19 8 19 19c0 8-2.5 14-6 18" stroke="#c5a477" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M36 52c0-8.5 6.3-15 14-15s14 6.5 14 15c0 6-2 11.5-5.5 15.5" stroke="#c5a477" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M41 51c0-5.5 4-9.5 9-9.5s9 4 9 9.5c0 4.5-1.5 8.5-4.5 12" stroke="#c5a477" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M26 51c0 6 1.8 11.8 5 16.5" stroke="#c5a477" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M46 53c0 3 1 6 3 8.5" stroke="#c5a477" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M36 69c3.5 3 8.5 4.8 14 4.8 2 0 4-.2 5.8-.7" stroke="#c5a477" stroke-width="1.4" stroke-linecap="round"/>
+  <!-- Center crosshair -->
+  <circle cx="50" cy="50" r="11" stroke="#c5a477" stroke-width="1.3"/>
+  <line x1="50" y1="35" x2="50" y2="44" stroke="#c5a477" stroke-width="1.5"/>
+  <line x1="50" y1="56" x2="50" y2="65" stroke="#c5a477" stroke-width="1.5"/>
+  <line x1="35" y1="50" x2="44" y2="50" stroke="#c5a477" stroke-width="1.5"/>
+  <line x1="56" y1="50" x2="65" y2="50" stroke="#c5a477" stroke-width="1.5"/>
+  <line x1="47" y1="50" x2="53" y2="50" stroke="#c5a477" stroke-width="1.5"/>
+  <line x1="50" y1="47" x2="50" y2="53" stroke="#c5a477" stroke-width="1.5"/>
+</svg></div>
+          <div class="eyebrow">DATA77 · Investigación privada · España</div>
+          <div class="hero-license">
+            <span>TIP: <span class="val">6015</span></span>
+            <span class="sep">|</span>
+            <span>N.º Despacho (RNSP): <span class="val">0000</span> (provisional)</span>
+          </div>
+          <h1>La verdad exige<br><em>investigación.</em></h1>
+          <p class="hero-lead">
+            Investigaciones rigurosas, discreción y obtención de información y pruebas con plena atención al marco legal. DATA77 tiene su sede en Miranda de Ebro y presta servicios en todo el territorio nacional, con especial atención a Burgos, País Vasco y provincias limítrofes.
+          </p>
+          <div class="hero-actions">
+            <a href="#contacto" class="btn btn-primary">Consultar mi caso</a>
+            <a href="#servicios" class="btn btn-outline">Conocer servicios</a>
+          </div>
+          <div class="hero-strip">
+            <span>Burgos</span><span class="sep">·</span>
+            <span>País Vasco</span><span class="sep">·</span>
+            <span>Cobertura nacional</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. ÁREAS DE INVESTIGACIÓN (#servicios)
+         ===================================================================== -->
+    <section class="section section-ivory" id="servicios">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow dark">Áreas de investigación</div>
+            <h2 class="section-title">Información contrastada.<br>Decisiones con fundamento.</h2>
+          </div>
+          <p class="section-intro">
+            Cada investigación se plantea a partir de sus objetivos, circunstancias y límites legales. Diseñamos actuaciones proporcionadas y adaptadas a cada asunto.
+          </p>
+        </div>
+
+        <div class="filter-bar reveal" role="tablist" aria-label="Filtrar áreas de investigación">
+          <button type="button" class="filter-btn active" data-filter="all">Todas</button>
+          <button type="button" class="filter-btn" data-filter="empresas">Empresas</button>
+          <button type="button" class="filter-btn" data-filter="particulares">Particulares</button>
+          <button type="button" class="filter-btn" data-filter="digital">Digital</button>
+          <button type="button" class="filter-btn" data-filter="juridico">Jurídico</button>
+        </div>
+
+        <div class="services-grid">
+          <!-- 01 EMPRESAS -->
+          <article class="service-card reveal" data-cat="empresas">
+            <div class="service-media photo-slot" data-slot="empresas">
+              <img id="img-empresas" src="img/empresas.jpg" alt="Investigación empresarial en DATA77">
+              <span class="service-badge">01 / Empresas</span>
+              <div class="slot-fallback-ui">
+                <span class="slot-fallback-file">img/empresas.jpg</span>
+                <span class="slot-fallback-title">Investigación empresarial</span>
+                <div class="slot-fallback-actions">
+                  <button type="button" class="slot-mini-btn" data-upload-slot="empresas">Cargar imagen</button>
+                  <button type="button" class="slot-mini-btn" data-gen-slot="empresas">Reintentar IA</button>
+                </div>
+              </div>
+              <span class="slot-status-pill">Generando IA…</span>
+            </div>
+            <div class="service-body">
+              <h3>Investigación empresarial</h3>
+              <p>Absentismo y bajas laborales, competencia desleal, fugas de información, incumplimientos y verificación.</p>
+              <button type="button" class="service-action" data-service="empresas">
+                <span>Ver alcance</span><span>↗</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 02 PARTICULARES -->
+          <article class="service-card reveal reveal-d1" data-cat="particulares">
+            <div class="service-media photo-slot" data-slot="particulares">
+              <img id="img-particulares" src="img/particulares.jpg" alt="Investigación particular en DATA77">
+              <span class="service-badge">02 / Particulares</span>
+              <div class="slot-fallback-ui">
+                <span class="slot-fallback-file">img/particulares.jpg</span>
+                <span class="slot-fallback-title">Investigación particular</span>
+                <div class="slot-fallback-actions">
+                  <button type="button" class="slot-mini-btn" data-upload-slot="particulares">Cargar imagen</button>
+                  <button type="button" class="slot-mini-btn" data-gen-slot="particulares">Reintentar IA</button>
+                </div>
+              </div>
+              <span class="slot-status-pill">Generando IA…</span>
+            </div>
+            <div class="service-body">
+              <h3>Investigación particular</h3>
+              <p>Conductas y hechos de interés legítimo, con discreción, rigor y respeto a los derechos de las personas.</p>
+              <button type="button" class="service-action" data-service="particulares">
+                <span>Ver alcance</span><span>↗</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 03 DIGITAL -->
+          <article class="service-card reveal reveal-d2" data-cat="digital">
+            <div class="service-media photo-slot" data-slot="digital">
+              <img id="img-digital" src="img/digital.jpg" alt="Investigación digital y OSINT">
+              <span class="service-badge">03 / Digital</span>
+              <div class="slot-fallback-ui">
+                <span class="slot-fallback-file">img/digital.jpg</span>
+                <span class="slot-fallback-title">Digital y OSINT</span>
+                <div class="slot-fallback-actions">
+                  <button type="button" class="slot-mini-btn" data-upload-slot="digital">Cargar imagen</button>
+                  <button type="button" class="slot-mini-btn" data-gen-slot="digital">Reintentar IA</button>
+                </div>
+              </div>
+              <span class="slot-status-pill">Generando IA…</span>
+            </div>
+            <div class="service-body">
+              <h3>Investigación digital y OSINT</h3>
+              <p>Fuentes abiertas, verificación de identidades digitales y documentación de evidencias públicas.</p>
+              <button type="button" class="service-action" data-service="digital">
+                <span>Ver alcance</span><span>↗</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 04 JURÍDICO -->
+          <article class="service-card reveal" data-cat="juridico">
+            <div class="service-media photo-slot" data-slot="juridico">
+              <img id="img-juridico" src="img/juridico.jpg" alt="Apoyo a profesionales jurídicos">
+              <span class="service-badge">04 / Jurídico</span>
+              <div class="slot-fallback-ui">
+                <span class="slot-fallback-file">img/juridico.jpg</span>
+                <span class="slot-fallback-title">Apoyo jurídico</span>
+                <div class="slot-fallback-actions">
+                  <button type="button" class="slot-mini-btn" data-upload-slot="juridico">Cargar imagen</button>
+                  <button type="button" class="slot-mini-btn" data-gen-slot="juridico">Reintentar IA</button>
+                </div>
+              </div>
+              <span class="slot-status-pill">Generando IA…</span>
+            </div>
+            <div class="service-body">
+              <h3>Apoyo a profesionales jurídicos</h3>
+              <p>Obtención de información y pruebas de interés para procedimientos dentro de las competencias legales.</p>
+              <button type="button" class="service-action" data-service="juridico">
+                <span>Ver alcance</span><span>↗</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 05 LOCALIZACIÓN -->
+          <article class="service-card reveal reveal-d1" data-cat="particulares digital">
+            <div class="service-media photo-slot" data-slot="localizacion">
+              <img id="img-localizacion" src="img/localizacion.jpg" alt="Localización e información">
+              <span class="service-badge">05 / Localización</span>
+              <div class="slot-fallback-ui">
+                <span class="slot-fallback-file">img/localizacion.jpg</span>
+                <span class="slot-fallback-title">Localización e información</span>
+                <div class="slot-fallback-actions">
+                  <button type="button" class="slot-mini-btn" data-upload-slot="localizacion">Cargar imagen</button>
+                  <button type="button" class="slot-mini-btn" data-gen-slot="localizacion">Reintentar IA</button>
+                </div>
+              </div>
+              <span class="slot-status-pill">Generando IA…</span>
+            </div>
+            <div class="service-body">
+              <h3>Localización e información</h3>
+              <p>Búsqueda y comprobación en los supuestos legalmente permitidos y con legitimación acreditada.</p>
+              <button type="button" class="service-action" data-service="localizacion">
+                <span>Ver alcance</span><span>↗</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 06 A MEDIDA -->
+          <article class="service-card reveal reveal-d2" data-cat="empresas juridico">
+            <div class="service-media photo-slot" data-slot="medida">
+              <img id="img-medida" src="img/medida.jpg" alt="Investigaciones específicas a medida">
+              <span class="service-badge">06 / A medida</span>
+              <div class="slot-fallback-ui">
+                <span class="slot-fallback-file">img/medida.jpg</span>
+                <span class="slot-fallback-title">Investigaciones específicas</span>
+                <div class="slot-fallback-actions">
+                  <button type="button" class="slot-mini-btn" data-upload-slot="medida">Cargar imagen</button>
+                  <button type="button" class="slot-mini-btn" data-gen-slot="medida">Reintentar IA</button>
+                </div>
+              </div>
+              <span class="slot-status-pill">Generando IA…</span>
+            </div>
+            <div class="service-body">
+              <h3>Investigaciones específicas</h3>
+              <p>Estudio inicial individualizado de viabilidad, alcance y propuesta de actuación adaptada.</p>
+              <button type="button" class="service-action" data-service="medida">
+                <span>Ver alcance</span><span>↗</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. TRABAJO DE CAMPO (#campo)
+         ===================================================================== -->
+    <section class="section section-carbon" id="campo">
+      <div class="wrap field-grid">
+        <div class="field-media-wrap reveal">
+          <div class="field-media photo-slot" data-slot="detectives-campo">
+            <img id="img-detectives-campo" src="img/detectives-campo.jpg" alt="Dos detectives privados españoles investigando juntos al anochecer junto a un vehículo bajo soportales históricos de piedra">
+            <div class="slot-fallback-ui">
+              <span class="slot-fallback-file">img/detectives-campo.jpg</span>
+              <span class="slot-fallback-title">Detectives en trabajo de campo (16:9)</span>
+              <div class="slot-fallback-actions">
+                <button type="button" class="slot-mini-btn" data-upload-slot="detectives-campo">Cargar imagen</button>
+                <button type="button" class="slot-mini-btn" data-gen-slot="detectives-campo">Reintentar IA</button>
+              </div>
+            </div>
+            <span class="slot-status-pill">Generando IA…</span>
+          </div>
+        </div>
+
+        <div class="field-copy reveal reveal-d1">
+          <div class="eyebrow">Trabajo de campo</div>
+          <h2 class="section-title">Vigilancia discreta y coordinación en equipo.</h2>
+          <p>
+            Cada operativo de calle se planifica con antelación para garantizar eficacia, discreción y seguridad jurídica. La coordinación en equipo permite cubrir desplazamientos complejos sin alertar ni vulnerar derechos fundamentales.
+          </p>
+          <ul class="field-points">
+            <li><strong>Vigilancia discreta:</strong> Actuaciones discretas y proporcionadas en entornos urbanos e interurbanos.</li>
+            <li><strong>Coordinación operativa:</strong> Equipo preparado para seguimientos y verificaciones en tiempo real.</li>
+            <li><strong>Cadena de custodia documental:</strong> Registro riguroso de fechas, horarios y evidencias obtenidas lícitamente.</li>
+          </ul>
+          <a href="#contacto" class="btn btn-primary">Solicitar valoración</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. COBERTURA TERRITORIAL (#territorio)
+         ===================================================================== -->
+    <section class="section section-graphite" id="territorio">
+      <div class="wrap territory-grid">
+        <div class="territory-media photo-slot reveal" data-slot="cobertura">
+          <img id="img-cobertura" src="img/cobertura.jpg" alt="Puente histórico de piedra al atardecer en el corredor Burgos, Miranda de Ebro y País Vasco">
+          <span class="territory-label">Burgos · Miranda de Ebro · País Vasco</span>
+          <div class="slot-fallback-ui">
+            <span class="slot-fallback-file">img/cobertura.jpg</span>
+            <span class="slot-fallback-title">Corredor Burgos / País Vasco (4:3)</span>
+            <div class="slot-fallback-actions">
+              <button type="button" class="slot-mini-btn" data-upload-slot="cobertura">Cargar imagen</button>
+              <button type="button" class="slot-mini-btn" data-gen-slot="cobertura">Reintentar IA</button>
+            </div>
+          </div>
+          <span class="slot-status-pill">Generando IA…</span>
+        </div>
+
+        <div class="reveal reveal-d1">
+          <div class="eyebrow">Cobertura territorial</div>
+          <h2 class="section-title">Desde Miranda de Ebro, en toda España.</h2>
+          <p class="section-intro" style="max-width:100%; margin-top:18px;">
+            Con sede en Calle Colón, 6, Miranda de Ebro (Burgos), prestamos atención prioritaria en el corredor del norte y mantenemos capacidad de actuación en todo el territorio nacional. Haz clic en una zona para rellenarla en el formulario:
+          </p>
+
+          <div class="areas-grid">
+            <button type="button" class="area-btn" data-zone="Burgos">
+              <strong>Burgos</strong><small>Zona prioritaria</small>
+            </button>
+            <button type="button" class="area-btn" data-zone="Álava · Vizcaya · Guipúzcoa (País Vasco)">
+              <strong>Álava · Vizcaya · Guipúzcoa</strong><small>País Vasco</small>
+            </button>
+            <button type="button" class="area-btn" data-zone="La Rioja · Navarra">
+              <strong>La Rioja · Navarra</strong><small>Áreas limítrofes</small>
+            </button>
+            <button type="button" class="area-btn" data-zone="Cantabria · Palencia">
+              <strong>Cantabria · Palencia</strong><small>Áreas limítrofes</small>
+            </button>
+            <button type="button" class="area-btn" data-zone="Resto de Castilla y León">
+              <strong>Resto de Castilla y León</strong><small>Según el caso</small>
+            </button>
+            <button type="button" class="area-btn" data-zone="Resto de España">
+              <strong>Resto de España</strong><small>Cobertura nacional</small>
+            </button>
+          </div>
+
+          <div class="zone-note">
+            <span id="zoneNoteText">Selecciona una zona para indicarla en tu consulta.</span>
+            <a href="#contacto" class="btn btn-outline btn-sm" id="zoneGoBtn" style="display:none;">Ir al formulario →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         6. METODOLOGÍA (#metodo)
+         ===================================================================== -->
+    <section class="section section-carbon" id="metodo">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">Metodología</div>
+            <h2 class="section-title">Un proceso claro.<br>De principio a fin.</h2>
+          </div>
+          <p class="section-intro">
+            Cada encargo sigue cuatro fases ordenadas para garantizar rigor, proporcionalidad y máxima reserva en todo momento.
+          </p>
+        </div>
+
+        <div class="method-grid">
+          <article class="method-step reveal">
+            <span class="method-num">01</span>
+            <h3>Primera consulta</h3>
+            <p>Escuchamos el asunto y analizamos la finalidad y el interés legítimo con absoluta discreción.</p>
+          </article>
+          <article class="method-step reveal reveal-d1">
+            <span class="method-num">02</span>
+            <h3>Viabilidad</h3>
+            <p>Valoramos el encaje legal, el alcance operativo y las posibilidades reales de actuación.</p>
+          </article>
+          <article class="method-step reveal reveal-d2">
+            <span class="method-num">03</span>
+            <h3>Investigación</h3>
+            <p>Planificamos y ejecutamos las actuaciones autorizadas con discreción y rigor documental.</p>
+          </article>
+          <article class="method-step reveal reveal-d3">
+            <span class="method-num">04</span>
+            <h3>Informe</h3>
+            <p>Entregamos los resultados debidamente documentados conforme a la normativa aplicable.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         7. EL DESPACHO Y MARCO LEGAL (#despacho)
+         ===================================================================== -->
+    <section class="section section-ivory" id="despacho">
+      <div class="wrap office-grid">
+        <div class="office-media photo-slot reveal" data-slot="despacho">
+          <img id="img-despacho" src="img/despacho.jpg" alt="Detective privado examinando fotografías en blanco y negro y expedientes bajo una lámpara de latón en un escritorio de nogal">
+          <div class="slot-fallback-ui">
+            <span class="slot-fallback-file">img/despacho.jpg</span>
+            <span class="slot-fallback-title">Detective en el despacho (4:3)</span>
+            <div class="slot-fallback-actions">
+              <button type="button" class="slot-mini-btn" data-upload-slot="despacho">Cargar imagen</button>
+              <button type="button" class="slot-mini-btn" data-gen-slot="despacho">Reintentar IA</button>
+            </div>
+          </div>
+          <span class="slot-status-pill">Generando IA…</span>
+        </div>
+
+        <div class="office-copy reveal reveal-d1">
+          <div class="eyebrow dark">El despacho y marco legal</div>
+          <h2 class="section-title">Discreción, rigor<br>y responsabilidad.</h2>
+          <p>
+            La actividad de investigación privada se desarrolla conforme a la <strong>Ley 5/2014, de Seguridad Privada</strong>, y demás normativa aplicable. Los servicios se prestan exclusivamente cuando existe habilitación legal y legitimación acreditada para la investigación.
+          </p>
+          <p>
+            La confidencialidad, la proporcionalidad y el respeto a los derechos fundamentales forman parte esencial del trabajo diario del despacho.
+          </p>
+          <div class="legal-box">
+            <strong>Sede en Miranda de Ebro (Burgos)</strong><br>
+            Calle Colón, 6 · Actuaciones en Burgos, País Vasco, Castilla y León, La Rioja, Asturias, Cantabria, Navarra y toda España.<br>
+            <span style="display:inline-block;margin-top:8px;color:var(--accent-deep);font-weight:600;">TIP: 6015 · N.º Registro de Despacho (RNSP): 0000 (provisional)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         8. PREGUNTAS FRECUENTES (#faq)
+         ===================================================================== -->
+    <section class="section section-carbon" id="faq">
+      <div class="wrap faq-grid">
+        <div class="reveal">
+          <div class="eyebrow">Preguntas frecuentes</div>
+          <h2 class="section-title">Claridad legal antes de empezar.</h2>
+          <p class="section-intro" style="margin-top:16px;">
+            Resolvemos de forma directa las consultas habituales sobre confidencialidad, validez de los informes, desplazamientos y límites legales.
+          </p>
+        </div>
+
+        <div class="faq-list reveal reveal-d1">
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>¿Cómo se garantiza la confidencialidad de mi caso?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel"><div class="faq-panel-inner">
+              <p>La reserva profesional es una obligación legal y ética fundamental en la investigación privada. Toda la información compartida en la consulta y durante el encargo se trata con estricta discreción.</p>
+            </div></div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>¿Qué validez legal tienen los informes de DATA77?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel"><div class="faq-panel-inner">
+              <p>Los informes emitidos por detectives privados habilitados conforme a la Ley 5/2014 recogen hechos y evidencias obtenidos lícitamente, que pueden aportarse en procedimientos judiciales como prueba documental y testifical.</p>
+            </div></div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>¿A qué zonas os desplazáis?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel"><div class="faq-panel-inner">
+              <p>Desde nuestra sede en Miranda de Ebro (Burgos) damos cobertura prioritaria a Burgos, País Vasco (Álava, Vizcaya y Guipúzcoa), La Rioja, Navarra, Cantabria y Palencia, además de actuaciones en toda España.</p>
+            </div></div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>¿Qué ocurre en la primera consulta?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel"><div class="faq-panel-inner">
+              <p>Escuchamos el planteamiento general, confirmamos la existencia de interés legítimo y valoramos la viabilidad legal y técnica antes de proponer cualquier actuación.</p>
+            </div></div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>¿Cuáles son los límites legales de una investigación?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel"><div class="faq-panel-inner">
+              <p>Nunca se investigan delitos perseguibles de oficio ni se vulneran derechos fundamentales, la intimidad en el domicilio o el secreto de las comunicaciones. Todo se ajusta a la Ley 5/2014 de Seguridad Privada.</p>
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         9. CONTACTO CONFIDENCIAL (#contacto)
+         ===================================================================== -->
+    <section class="contact-section" id="contacto">
+      <div class="wrap contact-grid">
+        <div class="contact-info reveal">
+          <div class="eyebrow">Contacto confidencial</div>
+          <h2 class="section-title">Hablemos de tu caso.</h2>
+          <p>
+            La primera toma de contacto permite conocer de forma general tu necesidad y valorar si puede abordarse mediante una investigación privada legalmente procedente. No incluyas datos especialmente sensibles en este formulario provisional.
+          </p>
+          <div class="contact-card">
+            <strong>DATA77 · Investigación Privada</strong><br>
+            Calle Colón, 6<br>
+            Miranda de Ebro (Burgos), España<br>
+            <span style="color:var(--accent);font-size:12px;letter-spacing:0.08em;">TIP: 6015 · N.º Despacho: 0000 (provisional)</span><br>
+            <div style="margin-top:12px; padding-top:12px; border-top:1px solid var(--line-dark); font-size:13.5px; line-height:1.9;">
+              Tel.: <a href="tel:+34600000000" style="color:var(--ink-light); text-decoration:underline; text-decoration-color:var(--line-gold); text-underline-offset:3px;">+34 600 000 000</a> <span style="color:var(--ink-muted); font-size:11.5px;">(provisional)</span><br>
+              Email: <a href="mailto:contacto@data77investigacion.es" style="color:var(--ink-light); text-decoration:underline; text-decoration-color:var(--line-gold); text-underline-offset:3px;">contacto@data77investigacion.es</a> <span style="color:var(--ink-muted); font-size:11.5px;">(provisional)</span>
+            </div>
+            <span style="display:inline-block; margin-top:8px; color:var(--ink-muted);">Actuaciones en toda España</span>
+          </div>
+        </div>
+
+        <form class="contact-form reveal reveal-d1" id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="nombre">Nombre *</label>
+              <input id="nombre" name="nombre" type="text" autocomplete="name" placeholder="Tu nombre" required>
+            </div>
+            <div class="field">
+              <label for="email">Correo electrónico *</label>
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="tu@email.com" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="zona">Zona de la investigación</label>
+              <input id="zona" name="zona" type="text" placeholder="Provincia o localidad">
+            </div>
+            <div class="field">
+              <label for="servicio">Tipo de asunto</label>
+              <select id="servicio" name="servicio">
+                <option value="">Seleccionar ámbito...</option>
+                <option value="Investigación empresarial">01 · Investigación empresarial</option>
+                <option value="Investigación particular">02 · Investigación particular</option>
+                <option value="Investigación digital y OSINT">03 · Investigación digital y OSINT</option>
+                <option value="Apoyo a profesionales jurídicos">04 · Apoyo a profesionales jurídicos</option>
+                <option value="Localización e información">05 · Localización e información</option>
+                <option value="Investigaciones específicas">06 · Investigaciones específicas</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="mensaje">Consulta general *</label>
+            <textarea id="mensaje" name="mensaje" placeholder="Describe brevemente qué necesitas" required></textarea>
+          </div>
+
+          <label class="check-row">
+            <input type="checkbox" id="privacidad" required>
+            <span>Acepto el aviso provisional de privacidad para este formulario de demostración.</span>
+          </label>
+
+          <button type="submit" class="btn btn-primary" style="width:100%;">Enviar consulta</button>
+
+          <p class="form-note">
+            Formulario visual de muestra. Antes de publicar se configurará un canal seguro de recepción, información de privacidad definitiva y consentimiento.
+          </p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       10. FOOTER
+       ===================================================================== -->
+  <footer>
+    <div class="wrap">
+      <div class="foot-top">
+        <div class="brand">
+          <svg class="foot-brand-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <circle cx="50" cy="50" r="46" stroke="#c5a477" stroke-width="2.2"/>
+  <circle cx="50" cy="50" r="40" stroke="#c5a477" stroke-width="1.2"/>
+  <!-- Crosshair ticks -->
+  <line x1="50" y1="10" x2="50" y2="17" stroke="#c5a477" stroke-width="1.8"/>
+  <line x1="50" y1="83" x2="50" y2="90" stroke="#c5a477" stroke-width="1.8"/>
+  <line x1="10" y1="50" x2="17" y2="50" stroke="#c5a477" stroke-width="1.8"/>
+  <line x1="83" y1="50" x2="90" y2="50" stroke="#c5a477" stroke-width="1.8"/>
+  <!-- Stylized fingerprint arcs -->
+  <path d="M31 48c0-11 8.5-19 19-19s19 8 19 19c0 8-2.5 14-6 18" stroke="#c5a477" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M36 52c0-8.5 6.3-15 14-15s14 6.5 14 15c0 6-2 11.5-5.5 15.5" stroke="#c5a477" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M41 51c0-5.5 4-9.5 9-9.5s9 4 9 9.5c0 4.5-1.5 8.5-4.5 12" stroke="#c5a477" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M26 51c0 6 1.8 11.8 5 16.5" stroke="#c5a477" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M46 53c0 3 1 6 3 8.5" stroke="#c5a477" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M36 69c3.5 3 8.5 4.8 14 4.8 2 0 4-.2 5.8-.7" stroke="#c5a477" stroke-width="1.4" stroke-linecap="round"/>
+  <!-- Center crosshair -->
+  <circle cx="50" cy="50" r="11" stroke="#c5a477" stroke-width="1.3"/>
+  <line x1="50" y1="35" x2="50" y2="44" stroke="#c5a477" stroke-width="1.5"/>
+  <line x1="50" y1="56" x2="50" y2="65" stroke="#c5a477" stroke-width="1.5"/>
+  <line x1="35" y1="50" x2="44" y2="50" stroke="#c5a477" stroke-width="1.5"/>
+  <line x1="56" y1="50" x2="65" y2="50" stroke="#c5a477" stroke-width="1.5"/>
+  <line x1="47" y1="50" x2="53" y2="50" stroke="#c5a477" stroke-width="1.5"/>
+  <line x1="50" y1="47" x2="50" y2="53" stroke="#c5a477" stroke-width="1.5"/>
+</svg>
+          <span class="brand-text">
+            <span class="brand-name" style="font-size:13px;">DATA77</span>
+            <span class="brand-sub" style="font-size:7.5px;">Investigación Privada</span>
+          </span>
+        </div>
+        <div>Calle Colón, 6 · Miranda de Ebro (Burgos) · España</div>
+        <div class="foot-links">
+          <button type="button" data-legal="privacidad">Privacidad</button>
+          <button type="button" data-legal="aviso">Aviso legal</button>
+          <button type="button" data-legal="cookies">Cookies</button>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>TIP: 6015 · N.º Registro de Despacho (RNSP): 0000 (provisional) · Tel.: +34 600 000 000 · contacto@data77investigacion.es (provisionales).</span>
+        <span>© DATA77 · Investigación Privada</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Detalle de Servicio -->
+  <div class="modal-backdrop" id="serviceModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="serviceModalTitle">
+    <div class="modal-box">
+      <button type="button" class="modal-close" data-close-modal aria-label="Cerrar">&times;</button>
+      <span class="eyebrow" id="serviceModalEyebrow">Ámbito</span>
+      <h3 id="serviceModalTitle"></h3>
+      <div class="modal-photo"><img id="serviceModalImg" src="" alt=""></div>
+      <p id="serviceModalDesc"></p>
+      <div class="modal-list">
+        <h4>Alcance habitual</h4>
+        <ul id="serviceModalBullets"></ul>
+      </div>
+      <button type="button" class="btn btn-primary" id="serviceModalCta" style="width:100%;">Consultar sobre este ámbito</button>
+    </div>
+  </div>
+
+  <!-- Modal Legal -->
+  <div class="modal-backdrop" id="legalModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle">
+    <div class="modal-box">
+      <button type="button" class="modal-close" data-close-modal aria-label="Cerrar">&times;</button>
+      <span class="eyebrow">Aviso provisional</span>
+      <h3 id="legalModalTitle"></h3>
+      <p id="legalModalBody"></p>
+    </div>
+  </div>
+
+  <!-- Toast de notificaciones -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Botón Flotante y Panel "Gestor de imágenes" -->
+  <button type="button" class="manager-fab" id="managerFab" data-manager-ui="true">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+      <circle cx="8.5" cy="8.5" r="1.5"></circle>
+      <polyline points="21 15 16 10 5 21"></polyline>
+    </svg>
+    <span>Gestor de imágenes</span>
+  </button>
+
+  <aside class="manager-drawer" id="managerDrawer" aria-hidden="true" data-manager-ui="true">
+    <div class="manager-head">
+      <div>
+        <span class="eyebrow" style="font-size:9px;">10 slots editoriales</span>
+        <h3>Gestor de imágenes</h3>
+      </div>
+      <button type="button" class="modal-close" id="managerClose" style="position:static;" aria-label="Cerrar gestor">&times;</button>
+    </div>
+
+    <div class="manager-actions">
+      <div class="manager-btn-row">
+        <button type="button" class="btn btn-primary btn-sm" id="genMissingBtn">Generar faltantes con IA</button>
+        <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+          Subir múltiples
+          <input type="file" id="multiUploadInput" accept="image/*" multiple hidden>
+        </label>
+      </div>
+    </div>
+
+    <div class="manager-body" id="managerList"></div>
+
+    <div class="manager-foot">
+      <label class="export-check">
+        <input type="checkbox" id="hideManagerOnExport" checked>
+        <span>Ocultar barra de gestión en el archivo final</span>
+      </label>
+      <button type="button" class="btn btn-primary" id="exportHtmlBtn" style="width:100%;">
+        Exportar HTML con imágenes integradas
+      </button>
+    </div>
+  </aside>
+
+  <!-- Input oculto para subir foto individual desde tarjeta -->
+  <input type="file" id="singleUploadInput" accept="image/*" hidden>
+
+  <!-- =====================================================================
+       JAVASCRIPT: INTERACCIONES, INDEXEDDB, GEMINI_API & EXPORTACIÓN HTML
+       ===================================================================== -->
+  <script>
+    (function () {
+      const apiKey = ""; // Inyectada en tiempo de ejecución por Canvas
+      const IMAGE_API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite-image:generateContent?key=${apiKey}`;
+
+      const SLOTS = [
+        {
+          id: "hero",
+          file: "hero.jpg",
+          label: "Hero Principal",
+          ratio: "16:9",
+          prompt: "Editorial noir cinematic photography of a Spanish private detective inside a dark car at dusk, looking out through a rainy side window holding a DSLR camera with a telephoto lens, moody warm amber streetlights reflecting on wet glass, shallow depth of field, ultra realistic, no text, no watermark"
+        },
+        {
+          id: "empresas",
+          file: "empresas.jpg",
+          label: "01 · Empresarial",
+          ratio: "4:3",
+          prompt: "Editorial noir corporate photography of a modern dimly lit executive boardroom at twilight with glass walls overlooking city buildings, a brass desk lamp illuminating a closed leather folder and dark slate table, sophisticated luxury tone, ultra realistic, no text, no watermark"
+        },
+        {
+          id: "particulares",
+          file: "particulares.jpg",
+          label: "02 · Particular",
+          ratio: "4:3",
+          prompt: "Editorial noir photography from behind of a discreet man in a dark wool overcoat sitting inside a classic cafe looking through a rainy window at a European historic street with warm street lamps at dusk, contemplative and confidential mood, ultra realistic, no text, no watermark"
+        },
+        {
+          id: "digital",
+          file: "digital.jpg",
+          label: "03 · Digital / OSINT",
+          ratio: "4:3",
+          prompt: "Editorial noir photography of a private investigator hands typing on a matte black mechanical keyboard in a dark office, two monitors softly displaying abstract network node graphs and muted dark city map visualizations, warm subtle desk lighting, ultra realistic, no readable text, no watermark"
+        },
+        {
+          id: "juridico",
+          file: "juridico.jpg",
+          label: "04 · Jurídico",
+          ratio: "4:3",
+          prompt: "Editorial noir still life on a dark walnut desk inside a classic law library, antique brass desk lamp casting warm light over tied cream legal dossiers, a black leather briefcase, black and gold fountain pen, and a brass magnifying glass, ultra realistic, no text, no watermark"
+        },
+        {
+          id: "localizacion",
+          file: "localizacion.jpg",
+          label: "05 · Localización",
+          ratio: "4:3",
+          prompt: "Editorial noir overhead angle still life on dark slate surface: an open vintage topographic map, antique brass compass, metal magnifying glass, matte black pen, and a rugged tablet in the background showing subtle muted route lines, warm directional light, ultra realistic, no text, no watermark"
+        },
+        {
+          id: "medida",
+          file: "medida.jpg",
+          label: "06 · A medida",
+          ratio: "4:3",
+          prompt: "Editorial noir flatlay on dark slate stone: an open blank cream leather-bound notebook, a black telephoto camera lens, a few moody black and white street surveillance photo prints, brass ruler, and brass mechanical pencil, crisp studio lighting, ultra realistic, no text, no watermark"
+        },
+        {
+          id: "detectives-campo",
+          file: "detectives-campo.jpg",
+          label: "Trabajo de campo",
+          ratio: "16:9",
+          prompt: "Editorial noir cinematic wide shot of two Spanish private detectives, a man and a woman in refined dark wool coats, investigating together and discreetly coordinating a surveillance next to a dark sedan parked under historic stone arcades at twilight, wet cobblestone reflections, warm amber lights, ultra realistic, no text, no watermark"
+        },
+        {
+          id: "cobertura",
+          file: "cobertura.jpg",
+          label: "Cobertura territorial",
+          ratio: "4:3",
+          prompt: "Editorial noir landscape photography of a historic Spanish stone arch bridge crossing a calm river at blue hour dusk in northern Spain near Burgos and Miranda de Ebro, misty mountains in the background, warm lantern reflections in the water, refined moody aesthetic, ultra realistic, no text, no watermark"
+        },
+        {
+          id: "despacho",
+          file: "despacho.jpg",
+          label: "El despacho",
+          ratio: "4:3",
+          prompt: "Editorial noir portrait of a distinguished Spanish private detective in a dark jacket examining black and white printed photographs and manila case folders on a walnut desk illuminated by a warm brass banker lamp, classic wooden bookshelves and rainy window behind him, ultra realistic, no text, no watermark"
+        }
+      ];
+
+      const SERVICE_DETAILS = {
+        empresas: {
+          eyebrow: "01 / Empresas",
+          title: "Investigación empresarial",
+          option: "Investigación empresarial",
+          slot: "empresas",
+          desc: "Actuaciones discretas y proporcionadas para verificar absentismo y bajas laborales, competencia desleal, fugas de información e incumplimientos dentro de la legalidad.",
+          bullets: ["Control de absentismo y duplicidad laboral.", "Verificación de competencia desleal.", "Documentación objetiva de incumplimientos.", "Informe estructurado conforme a la Ley 5/2014."]
+        },
+        particulares: {
+          eyebrow: "02 / Particulares",
+          title: "Investigación particular",
+          option: "Investigación particular",
+          slot: "particulares",
+          desc: "Investigaciones sobre conductas y hechos de interés legítimo, realizadas con máxima discreción, rigor y respeto a los derechos fundamentales.",
+          bullets: ["Verificación de conductas y hechos.", "Respeto estricto a la intimidad y legalidad.", "Atención directa y confidencial.", "Informe claro para la toma de decisiones."]
+        },
+        digital: {
+          eyebrow: "03 / Digital",
+          title: "Investigación digital y OSINT",
+          option: "Investigación digital y OSINT",
+          slot: "digital",
+          desc: "Búsqueda y análisis de fuentes abiertas, verificación de identidades digitales y documentación de evidencias públicas de forma trazable.",
+          bullets: ["Análisis riguroso de fuentes abiertas (OSINT).", "Contraste de perfiles e identidades digitales.", "Preservación documental de evidencias públicas.", "Cumplimiento de la normativa de protección de datos."]
+        },
+        juridico: {
+          eyebrow: "04 / Jurídico",
+          title: "Apoyo a profesionales jurídicos",
+          option: "Apoyo a profesionales jurídicos",
+          slot: "juridico",
+          desc: "Obtención lícita de información y pruebas de interés para procedimientos judiciales, en coordinación con despachos de abogados.",
+          bullets: ["Coordinación con la dirección letrada.", "Evidencias documentadas y ratificables.", "Actuaciones dentro de competencias legales.", "Máxima reserva profesional."]
+        },
+        localizacion: {
+          eyebrow: "05 / Localización",
+          title: "Localización e información",
+          option: "Localización e información",
+          slot: "localizacion",
+          desc: "Actuaciones de búsqueda y comprobación de paraderos y datos en los supuestos legalmente permitidos y con legitimación acreditada.",
+          bullets: ["Valoración previa de interés legítimo.", "Búsqueda y contraste documental.", "Verificación de hallazgos.", "Entrega confidencial de resultados."]
+        },
+        medida: {
+          eyebrow: "06 / A medida",
+          title: "Investigaciones específicas",
+          option: "Investigaciones específicas",
+          slot: "medida",
+          desc: "Estudio inicial individualizado para asuntos singulares que requieren un enfoque propio, definiendo viabilidad, alcance y propuesta.",
+          bullets: ["Análisis personalizado del caso.", "Planificación proporcional de medios.", "Presupuesto y alcance claros.", "Seguimiento directo."]
+        }
+      };
+
+      const LEGAL_TEXTS = {
+        privacidad: {
+          title: "Política de Privacidad",
+          body: "Esta página es una propuesta visual de demostración para DATA77 | Investigación Privada. Antes de la publicación definitiva se incorporará la política de privacidad completa conforme al RGPD y la LOPDGDD."
+        },
+        aviso: {
+          title: "Aviso Legal",
+          body: "DATA77 · Investigación Privada (Calle Colón, 6, Miranda de Ebro, Burgos, España). Habilitación profesional: TIP 6015 y N.º de Registro de Despacho (RNSP) 0000 (provisional hasta la asignación del número definitivo). Teléfono provisional: +34 600 000 000. Correo electrónico provisional: contacto@data77investigacion.es."
+        },
+        cookies: {
+          title: "Política de Cookies",
+          body: "Esta demostración no utiliza cookies publicitarias ni de seguimiento. Solo emplea almacenamiento local del navegador (IndexedDB) para guardar en caché las imágenes generadas o subidas en tu sesión."
+        }
+      };
+
+      const state = {};
+      SLOTS.forEach(s => { state[s.id] = { status: "pending", src: null }; });
+
+      // =====================================================================
+      // UTILIDADES: TOAST
+      // =====================================================================
+      const toastEl = document.getElementById("toast");
+      let toastTimer;
+      function showToast(msg, isError = false) {
+        toastEl.textContent = msg;
+        toastEl.className = "toast show" + (isError ? " error" : "");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { toastEl.classList.remove("show"); }, 3800);
+      }
+
+      // =====================================================================
+      // INDEXEDDB CACHÉ LOCAL
+      // =====================================================================
+      const DB_NAME = "data77_images_v1";
+      const STORE_NAME = "slots";
+      function openDB() {
+        return new Promise((resolve, reject) => {
+          const req = indexedDB.open(DB_NAME, 1);
+          req.onupgradeneeded = () => req.result.createObjectStore(STORE_NAME);
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      }
+      async function dbGet(key) {
+        try {
+          const db = await openDB();
+          return await new Promise((res, rej) => {
+            const tx = db.transaction(STORE_NAME, "readonly");
+            const req = tx.objectStore(STORE_NAME).get(key);
+            req.onsuccess = () => res(req.result);
+            req.onerror = () => rej(req.error);
+          });
+        } catch { return null; }
+      }
+      async function dbSet(key, val) {
+        try {
+          const db = await openDB();
+          await new Promise((res, rej) => {
+            const tx = db.transaction(STORE_NAME, "readwrite");
+            const req = tx.objectStore(STORE_NAME).put(val, key);
+            req.onsuccess = () => res();
+            req.onerror = () => rej(req.error);
+          });
+        } catch {}
+      }
+
+      // =====================================================================
+      // GESTIÓN DE SLOTS & COLA SECUENCIAL IA
+      // =====================================================================
+      function applySlotImage(slotId, src, status) {
+        state[slotId] = { src, status };
+        const wrap = document.querySelector(`.photo-slot[data-slot="${slotId}"]`);
+        const img = document.getElementById(`img-${slotId}`);
+        if (img && src) {
+          img.src = src;
+        }
+        if (wrap) {
+          wrap.classList.remove("is-fallback", "is-generating");
+          wrap.classList.add("is-loaded");
+        }
+        renderManagerList();
+      }
+
+      function markSlotFallback(slotId) {
+        if (state[slotId].status === "local" || state[slotId].status === "ai" || state[slotId].status === "upload") return;
+        state[slotId].status = "pending";
+        const wrap = document.querySelector(`.photo-slot[data-slot="${slotId}"]`);
+        if (wrap) {
+          wrap.classList.remove("is-loaded", "is-generating");
+          wrap.classList.add("is-fallback");
+        }
+        renderManagerList();
+      }
+
+      const aiQueue = [];
+      let isProcessingQueue = false;
+
+      function enqueueAI(slotId, force = false) {
+        if (!force && (state[slotId].status === "local" || state[slotId].status === "ai" || state[slotId].status === "upload")) return;
+        if (!aiQueue.includes(slotId)) aiQueue.push(slotId);
+        processQueue();
+      }
+
+      async function generateImageWithRetry(prompt, attempt = 0) {
+        const payload = {
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: { responseModalities: ["TEXT", "IMAGE"] }
+        };
+        const res = await fetch(IMAGE_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) {
+          if (attempt < 2) {
+            await new Promise(r => setTimeout(r, 1000 * Math.pow(2, attempt)));
+            return generateImageWithRetry(prompt, attempt + 1);
+          }
+          throw new Error(`HTTP ${res.status}`);
+        }
+        const data = await res.json();
+        const part = data?.candidates?.[0]?.content?.parts?.find(p => p.inlineData && p.inlineData.data);
+        if (!part) throw new Error("Sin datos de imagen");
+        return `data:${part.inlineData.mimeType || "image/png"};base64,${part.inlineData.data}`;
+      }
+
+      async function processQueue() {
+        if (isProcessingQueue || aiQueue.length === 0) return;
+        isProcessingQueue = true;
+
+        while (aiQueue.length > 0) {
+          const slotId = aiQueue.shift();
+          const slot = SLOTS.find(s => s.id === slotId);
+          if (!slot) continue;
+
+          const wrap = document.querySelector(`.photo-slot[data-slot="${slotId}"]`);
+          if (wrap) {
+            wrap.classList.remove("is-fallback");
+            wrap.classList.add("is-generating");
+          }
+          state[slotId].status = "generating";
+          renderManagerList();
+
+          try {
+            const dataUrl = await generateImageWithRetry(slot.prompt);
+            await dbSet(slotId, { src: dataUrl, status: "ai" });
+            applySlotImage(slotId, dataUrl, "ai");
+          } catch {
+            markSlotFallback(slotId);
+          }
+        }
+        isProcessingQueue = false;
+      }
+
+      // Inicializar los 10 slots
+      async function initSlots() {
+        for (const slot of SLOTS) {
+          const img = document.getElementById(`img-${slot.id}`);
+          if (!img) continue;
+
+          // Si ya está embebida en Base64 (ej. HTML exportado)
+          if (img.getAttribute("src") && img.getAttribute("src").startsWith("data:")) {
+            applySlotImage(slot.id, img.getAttribute("src"), "local");
+            continue;
+          }
+
+          img.addEventListener("load", () => {
+            if (img.src.startsWith("data:")) return;
+            applySlotImage(slot.id, img.src, "local");
+          }, { once: true });
+
+          img.addEventListener("error", async () => {
+            const cached = await dbGet(slot.id);
+            if (cached && cached.src) {
+              applySlotImage(slot.id, cached.src, cached.status || "ai");
+            } else {
+              markSlotFallback(slot.id);
+              enqueueAI(slot.id, false);
+            }
+          }, { once: true });
+
+          // Si ya falló antes de añadir el listener
+          if (img.complete) {
+            if (img.naturalWidth > 0) {
+              applySlotImage(slot.id, img.src, "local");
+            } else {
+              const cached = await dbGet(slot.id);
+              if (cached && cached.src) {
+                applySlotImage(slot.id, cached.src, cached.status || "ai");
+              } else {
+                markSlotFallback(slot.id);
+                enqueueAI(slot.id, false);
+              }
+            }
+          }
+        }
+      }
+
+      // =====================================================================
+      // GESTOR DE IMÁGENES (DRAWER, CARGA Y EXPORTACIÓN)
+      // =====================================================================
+      const managerDrawer = document.getElementById("managerDrawer");
+      const managerList = document.getElementById("managerList");
+      const singleUploadInput = document.getElementById("singleUploadInput");
+      let activeUploadSlot = null;
+
+      function statusText(st) {
+        return { local: "Local", ai: "IA", upload: "Subida", generating: "Generando…", pending: "Pendiente" }[st] || "Pendiente";
+      }
+
+      function renderManagerList() {
+        managerList.innerHTML = SLOTS.map(s => {
+          const st = state[s.id];
+          const thumb = st.src ? `<img src="${st.src}" alt="${s.label}">` : `<span>${s.ratio}</span>`;
+          return `
+            <div class="slot-item">
+              <div class="slot-thumb">${thumb}</div>
+              <div>
+                <div class="slot-info-top">
+                  <span class="slot-info-name">${s.label}</span>
+                  <span class="slot-badge ${st.status}">${statusText(st.status)}</span>
+                </div>
+                <span class="slot-file-label">img/${s.file}</span>
+                <div class="slot-btns">
+                  <button type="button" data-upload-slot="${s.id}">Subir</button>
+                  <button type="button" data-gen-slot="${s.id}">Regenerar</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      document.getElementById("managerFab").addEventListener("click", () => {
+        managerDrawer.classList.add("open");
+        managerDrawer.setAttribute("aria-hidden", "false");
+        renderManagerList();
+      });
+      document.getElementById("managerClose").addEventListener("click", () => {
+        managerDrawer.classList.remove("open");
+        managerDrawer.setAttribute("aria-hidden", "true");
+      });
+
+      document.body.addEventListener("click", (e) => {
+        const upBtn = e.target.closest("[data-upload-slot]");
+        if (upBtn) {
+          activeUploadSlot = upBtn.dataset.uploadSlot;
+          singleUploadInput.value = "";
+          singleUploadInput.click();
+          return;
+        }
+        const genBtn = e.target.closest("[data-gen-slot]");
+        if (genBtn) {
+          const sid = genBtn.dataset.genSlot;
+          showToast(`Generando imagen para ${sid}…`);
+          enqueueAI(sid, true);
+        }
+      });
+
+      function fileToDataUrl(file) {
+        return new Promise((res, rej) => {
+          const reader = new FileReader();
+          reader.onload = () => res(reader.result);
+          reader.onerror = rej;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      singleUploadInput.addEventListener("change", async (e) => {
+        const file = e.target.files?.[0];
+        if (!file || !activeUploadSlot) return;
+        const dataUrl = await fileToDataUrl(file);
+        await dbSet(activeUploadSlot, { src: dataUrl, status: "upload" });
+        applySlotImage(activeUploadSlot, dataUrl, "upload");
+        showToast(`Imagen asignada a ${activeUploadSlot}.`);
+      });
+
+      document.getElementById("multiUploadInput").addEventListener("change", async (e) => {
+        const files = Array.from(e.target.files || []);
+        if (!files.length) return;
+        let assigned = 0;
+        const usedSlots = new Set();
+
+        for (const file of files) {
+          const lower = file.name.toLowerCase();
+          let target = SLOTS.find(s => lower.includes(s.id) || lower === s.file.toLowerCase());
+          if (!target) {
+            target = SLOTS.find(s => !usedSlots.has(s.id) && state[s.id].status === "pending")
+              || SLOTS.find(s => !usedSlots.has(s.id));
+          }
+          if (!target) continue;
+          usedSlots.add(target.id);
+          const dataUrl = await fileToDataUrl(file);
+          await dbSet(target.id, { src: dataUrl, status: "upload" });
+          applySlotImage(target.id, dataUrl, "upload");
+          assigned++;
+        }
+        showToast(`${assigned} imagen(es) asignada(s) correctamente.`);
+        e.target.value = "";
+      });
+
+      document.getElementById("genMissingBtn").addEventListener("click", () => {
+        let queued = 0;
+        SLOTS.forEach(s => {
+          if (state[s.id].status === "pending") {
+            enqueueAI(s.id, true);
+            queued++;
+          }
+        });
+        showToast(queued > 0 ? `Generando ${queued} imagen(es) en cola…` : "Todos los slots ya tienen imagen.");
+      });
+
+      document.getElementById("exportHtmlBtn").addEventListener("click", () => {
+        const hideUI = document.getElementById("hideManagerOnExport").checked;
+        const clone = document.documentElement.cloneNode(true);
+
+        // Incrustar las imágenes cargadas en el clon
+        SLOTS.forEach(s => {
+          const st = state[s.id];
+          if (st.src && st.src.startsWith("data:")) {
+            const img = clone.querySelector(`#img-${s.id}`);
+            const wrap = clone.querySelector(`.photo-slot[data-slot="${s.id}"]`);
+            if (img) img.setAttribute("src", st.src);
+            if (wrap) {
+              wrap.classList.remove("is-fallback", "is-generating");
+              wrap.classList.add("is-loaded");
+            }
+          }
+        });
+
+        if (hideUI) {
+          clone.querySelectorAll('[data-manager-ui="true"]').forEach(el => el.remove());
+        }
+
+        const htmlString = "<!doctype html>\n" + clone.outerHTML;
+        const blob = new Blob([htmlString], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "data77-web-completa.html";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast("Archivo data77-web-completa.html exportado con éxito.");
+      });
+
+      // =====================================================================
+      // INTERACCIONES DE INTERFAZ
+      // =====================================================================
+      const header = document.getElementById("siteHeader");
+      const updateHeader = () => header.classList.toggle("scrolled", window.scrollY > 40);
+      window.addEventListener("scroll", updateHeader, { passive: true });
+      updateHeader();
+
+      const menuToggle = document.getElementById("menuToggle");
+      const mobileMenu = document.getElementById("mobileMenu");
+      const setMenu = (open) => {
+        mobileMenu.classList.toggle("open", open);
+        mobileMenu.setAttribute("aria-hidden", String(!open));
+        menuToggle.setAttribute("aria-expanded", String(open));
+        document.body.style.overflow = open ? "hidden" : "";
+      };
+      menuToggle.addEventListener("click", () => setMenu(true));
+      document.getElementById("mobileClose").addEventListener("click", () => setMenu(false));
+      mobileMenu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setMenu(false)));
+
+      // Reveal on scroll
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in-view");
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+      // Filtros de servicios
+      const filterBtns = document.querySelectorAll(".filter-btn");
+      const cards = document.querySelectorAll(".service-card");
+      filterBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          filterBtns.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          const f = btn.dataset.filter;
+          cards.forEach(c => {
+            const cats = (c.dataset.cat || "").split(" ");
+            c.classList.toggle("hidden", !(f === "all" || cats.includes(f)));
+          });
+        });
+      });
+
+      // Modales
+      const openModal = (el) => { el.classList.add("open"); el.setAttribute("aria-hidden", "false"); document.body.style.overflow = "hidden"; };
+      const closeModals = () => {
+        document.querySelectorAll(".modal-backdrop.open").forEach(m => { m.classList.remove("open"); m.setAttribute("aria-hidden", "true"); });
+        document.body.style.overflow = "";
+      };
+      document.querySelectorAll("[data-close-modal]").forEach(b => b.addEventListener("click", closeModals));
+      document.querySelectorAll(".modal-backdrop").forEach(m => m.addEventListener("click", e => { if (e.target === m) closeModals(); }));
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape") {
+          closeModals();
+          setMenu(false);
+          managerDrawer.classList.remove("open");
+        }
+      });
+
+      // Modal de servicios
+      const serviceModal = document.getElementById("serviceModal");
+      let currentServiceOption = "";
+      document.querySelectorAll(".service-action").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const data = SERVICE_DETAILS[btn.dataset.service];
+          if (!data) return;
+          currentServiceOption = data.option;
+          document.getElementById("serviceModalEyebrow").textContent = data.eyebrow;
+          document.getElementById("serviceModalTitle").textContent = data.title;
+          document.getElementById("serviceModalDesc").textContent = data.desc;
+          document.getElementById("serviceModalBullets").innerHTML = data.bullets.map(b => `<li>${b}</li>`).join("");
+          const modalImg = document.getElementById("serviceModalImg");
+          modalImg.src = state[data.slot].src || `img/${data.slot}.jpg`;
+          modalImg.alt = data.title;
+          openModal(serviceModal);
+        });
+      });
+      document.getElementById("serviceModalCta").addEventListener("click", () => {
+        closeModals();
+        const select = document.getElementById("servicio");
+        if (currentServiceOption && select) select.value = currentServiceOption;
+        document.getElementById("contacto").scrollIntoView({ behavior: "smooth" });
+      });
+
+      // Zonas interactivas
+      const areaBtns = document.querySelectorAll(".area-btn");
+      const zoneNoteText = document.getElementById("zoneNoteText");
+      const zoneGoBtn = document.getElementById("zoneGoBtn");
+      areaBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          areaBtns.forEach(b => b.classList.remove("selected"));
+          btn.classList.add("selected");
+          const zone = btn.dataset.zone;
+          document.getElementById("zona").value = zone;
+          zoneNoteText.textContent = `Zona añadida al formulario: ${zone}`;
+          zoneGoBtn.style.display = "inline-flex";
+          showToast(`Zona seleccionada: ${zone}`);
+        });
+      });
+
+      // FAQ Acordeón
+      document.querySelectorAll(".faq-trigger").forEach(trigger => {
+        trigger.addEventListener("click", () => {
+          const item = trigger.parentElement;
+          const isOpen = item.classList.contains("open");
+          document.querySelectorAll(".faq-item").forEach(i => {
+            i.classList.remove("open");
+            i.querySelector(".faq-trigger").setAttribute("aria-expanded", "false");
+          });
+          if (!isOpen) {
+            item.classList.add("open");
+            trigger.setAttribute("aria-expanded", "true");
+          }
+        });
+      });
+
+      // Modales Legales
+      const legalModal = document.getElementById("legalModal");
+      document.querySelectorAll("[data-legal]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const info = LEGAL_TEXTS[btn.dataset.legal];
+          if (!info) return;
+          document.getElementById("legalModalTitle").textContent = info.title;
+          document.getElementById("legalModalBody").textContent = info.body;
+          openModal(legalModal);
+        });
+      });
+
+      // Validación formulario de contacto
+      const contactForm = document.getElementById("contactForm");
+      contactForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const nombre = document.getElementById("nombre").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const mensaje = document.getElementById("mensaje").value.trim();
+        const privacy = document.getElementById("privacidad").checked;
+
+        if (!nombre || !email || !mensaje) {
+          showToast("Por favor, completa nombre, correo electrónico y consulta.", true);
+          return;
+        }
+        if (!privacy) {
+          showToast("Debes aceptar el aviso provisional de privacidad.", true);
+          return;
+        }
+        showToast("Consulta de demostración registrada correctamente.");
+        contactForm.reset();
+        areaBtns.forEach(b => b.classList.remove("selected"));
+        zoneNoteText.textContent = "Selecciona una zona para indicarla en tu consulta.";
+        zoneGoBtn.style.display = "none";
+      });
+
+      // Arrancar gestión de imágenes
+      initSlots();
+      renderManagerList();
+    })();
+  </script>
+</body>
+</html>
